@@ -261,6 +261,27 @@ def cmd_ui(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_grind(args: argparse.Namespace) -> int:
+    from rhexas_gln.grinder import run_continuous_grinder
+
+    only = [t.strip() for t in args.targets.split(",") if t.strip()] if args.targets else None
+    summary = run_continuous_grinder(
+        source_export=Path(args.source),
+        db_path=Path(args.db),
+        submitter=args.submitter,
+        skip_leanchecker=not args.with_leanchecker,
+        cleanup_slices=not args.keep_slices,
+        min_free_gb=args.min_free_gb,
+        auto_publish=not args.no_publish,
+        max_units=args.max_units,
+        retry_failed=args.retry_failed,
+        wait_for_pid=args.wait_for_pid,
+        only_targets=only,
+    )
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="rhexas-gln", description="Mega Rhexas Formal Math Observatory for constantterm/gln")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -318,6 +339,20 @@ def build_parser() -> argparse.ArgumentParser:
     s_ui.add_argument("--host", default="127.0.0.1")
     s_ui.add_argument("--port", type=int, default=8765)
     s_ui.set_defaults(func=cmd_ui)
+
+    s_gr = sub.add_parser("grind", help="Continuously slice, verify, clean up, and auto-publish all remaining headline theorems")
+    s_gr.add_argument("--source", default=str(Path(r"C:\rhexas-gln\data\exports\Results-solution.ndjson")))
+    s_gr.add_argument("--submitter", default="Esteban MoraLomonte")
+    s_gr.add_argument("--db", default=str(DEFAULT_DB_PATH))
+    s_gr.add_argument("--with-leanchecker", action="store_true", help="Also run slow single-threaded leanchecker on every slice")
+    s_gr.add_argument("--keep-slices", action="store_true", help="Keep multi-GB solution_*.ndjson files after verification (default deletes them to protect disk space)")
+    s_gr.add_argument("--min-free-gb", type=float, default=20.0, help="Minimum free disk space (GB) required before starting a new slice")
+    s_gr.add_argument("--no-publish", action="store_true", help="Do not auto-commit/push to GitHub or deploy megarhexas.com/gln after each pass")
+    s_gr.add_argument("--max-units", type=int, default=0, help="Stop after N theorems (0 = grind all remaining)")
+    s_gr.add_argument("--retry-failed", action="store_true", help="Retry theorems previously saved in receipts/diagnostics/")
+    s_gr.add_argument("--wait-for-pid", type=int, default=None, help="Wait for an existing slice PID to finish before starting the queue")
+    s_gr.add_argument("--targets", default=None, help="Optional comma-separated subset of Results.* theorems to grind")
+    s_gr.set_defaults(func=cmd_grind)
 
     return p
 
