@@ -1,0 +1,628 @@
+{
+  "schema_version": "mega-rhexas-math-wu/1.0",
+  "generated_at": "2026-12-30T10:32:26.293627+00:00",
+  "generator": "rhexas-gln/0.1.0",
+  "target_repo": "constantterm/gln",
+  "target_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "challenge_sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+  "comparator_sha256": "ed38cb3f4b485b1110c11b77529d609d00f75b31283bc1e75ced2452e8e7b18e",
+  "source_export": {
+    "url": "https://math.mit.edu/~drew/gln/exports/Results-solution.ndjson.zst",
+    "compressed_sha256": "257599ce1ff67123c6f83d8e811325f8a4a8e78fc0b979e37ea6f631adcb9594",
+    "uncompressed_sha256": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7",
+    "compressed_gb": 12.2,
+    "uncompressed_gb": 99.7,
+    "why_split": "Andrew V. Sutherland's MIT check machine reported that con-ron (Lean v4.37.0-rc2) declined the monolithic 99.7 GB export at 69% due to expression arena capacity. Slicing per-theorem cones with dense ID renumbering allows con-ron and 16-32 GB volunteer PCs to check each theorem independently."
+  },
+  "total_work_units": 29,
+  "work_units": [
+    {
+      "unit_id": "gln-wu-01-genericTempered",
+      "priority_rank": 1,
+      "target_theorem": "Results.genericTempered",
+      "challenge_lines": [
+        37775,
+        37775
+      ],
+      "clause_count": 1,
+      "challenge_transitive_deps": 5,
+      "challenge_custom_defs": 1,
+      "challenge_custom_structs": 4,
+      "mathlib_hooks": [],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/genericTempered.ndjson --targets Results.genericTempered --name genericTempered --verify"
+    },
+    {
+      "unit_id": "gln-wu-02-arthurForm",
+      "priority_rank": 2,
+      "target_theorem": "Results.arthurForm",
+      "challenge_lines": [
+        37770,
+        37773
+      ],
+      "clause_count": 5,
+      "challenge_transitive_deps": 11,
+      "challenge_custom_defs": 6,
+      "challenge_custom_structs": 4,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/arthurForm.ndjson --targets Results.arthurForm --name arthurForm --verify"
+    },
+    {
+      "unit_id": "gln-wu-03-p_curvature_theorem",
+      "priority_rank": 3,
+      "target_theorem": "Results.p_curvature_theorem",
+      "challenge_lines": [
+        37725,
+        37728
+      ],
+      "clause_count": 8,
+      "challenge_transitive_deps": 24,
+      "challenge_custom_defs": 21,
+      "challenge_custom_structs": 3,
+      "mathlib_hooks": [],
+      "slice_status": "passed (cmp: passed)",
+      "slice_sha256": "f2bb701e316a12e978038f022d702f3cf25f9950ee391c6c84ed88fc8197b8da",
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/p_curvature_theorem.ndjson --targets Results.p_curvature_theorem --name p_curvature_theorem --verify"
+    },
+    {
+      "unit_id": "gln-wu-04-points_are_zeros_definition",
+      "priority_rank": 4,
+      "target_theorem": "Results.points_are_zeros_definition",
+      "challenge_lines": [
+        37753,
+        37753
+      ],
+      "clause_count": 4,
+      "challenge_transitive_deps": 117,
+      "challenge_custom_defs": 58,
+      "challenge_custom_structs": 51,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/points_are_zeros_definition.ndjson --targets Results.points_are_zeros_definition --name points_are_zeros_definition --verify"
+    },
+    {
+      "unit_id": "gln-wu-05-shtukas_definition",
+      "priority_rank": 5,
+      "target_theorem": "Results.shtukas_definition",
+      "challenge_lines": [
+        37755,
+        37755
+      ],
+      "clause_count": 3,
+      "challenge_transitive_deps": 257,
+      "challenge_custom_defs": 123,
+      "challenge_custom_structs": 122,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/shtukas_definition.ndjson --targets Results.shtukas_definition --name shtukas_definition --verify"
+    },
+    {
+      "unit_id": "gln-wu-06-periodRings",
+      "priority_rank": 6,
+      "target_theorem": "Results.periodRings",
+      "challenge_lines": [
+        37757,
+        37757
+      ],
+      "clause_count": 2,
+      "challenge_transitive_deps": 288,
+      "challenge_custom_defs": 240,
+      "challenge_custom_structs": 17,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/periodRings.ndjson --targets Results.periodRings --name periodRings --verify"
+    },
+    {
+      "unit_id": "gln-wu-07-section_conjecture_theorem",
+      "priority_rank": 7,
+      "target_theorem": "Results.section_conjecture_theorem",
+      "challenge_lines": [
+        37699,
+        37723
+      ],
+      "clause_count": 20,
+      "challenge_transitive_deps": 307,
+      "challenge_custom_defs": 259,
+      "challenge_custom_structs": 44,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/section_conjecture_theorem.ndjson --targets Results.section_conjecture_theorem --name section_conjecture_theorem --verify"
+    },
+    {
+      "unit_id": "gln-wu-08-riemann_hypothesis_standard_and_pairs",
+      "priority_rank": 8,
+      "target_theorem": "Results.riemann_hypothesis_standard_and_pairs",
+      "challenge_lines": [
+        37634,
+        37637
+      ],
+      "clause_count": 5,
+      "challenge_transitive_deps": 337,
+      "challenge_custom_defs": 306,
+      "challenge_custom_structs": 29,
+      "mathlib_hooks": [
+        "Mathlib._root_.RiemannHypothesis",
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/riemann_hypothesis_standard_and_pairs.ndjson --targets Results.riemann_hypothesis_standard_and_pairs --name riemann_hypothesis_standard_and_pairs --verify"
+    },
+    {
+      "unit_id": "gln-wu-09-ramanujan_selberg",
+      "priority_rank": 9,
+      "target_theorem": "Results.ramanujan_selberg",
+      "challenge_lines": [
+        37630,
+        37632
+      ],
+      "clause_count": 6,
+      "challenge_transitive_deps": 414,
+      "challenge_custom_defs": 368,
+      "challenge_custom_structs": 42,
+      "mathlib_hooks": [
+        "Mathlib.DirichletCharacter",
+        "Mathlib.UpperHalfPlane",
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/ramanujan_selberg.ndjson --targets Results.ramanujan_selberg --name ramanujan_selberg --verify"
+    },
+    {
+      "unit_id": "gln-wu-10-ramanujan",
+      "priority_rank": 10,
+      "target_theorem": "Results.ramanujan",
+      "challenge_lines": [
+        37730,
+        37730
+      ],
+      "clause_count": 1,
+      "challenge_transitive_deps": 415,
+      "challenge_custom_defs": 368,
+      "challenge_custom_structs": 42,
+      "mathlib_hooks": [
+        "Mathlib.DirichletCharacter",
+        "Mathlib.UpperHalfPlane",
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/ramanujan.ndjson --targets Results.ramanujan --name ramanujan --verify"
+    },
+    {
+      "unit_id": "gln-wu-11-arithmetic_representations_de_rham",
+      "priority_rank": 11,
+      "target_theorem": "Results.arithmetic_representations_de_rham",
+      "challenge_lines": [
+        37677,
+        37679
+      ],
+      "clause_count": 3,
+      "challenge_transitive_deps": 452,
+      "challenge_custom_defs": 374,
+      "challenge_custom_structs": 33,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/arithmetic_representations_de_rham.ndjson --targets Results.arithmetic_representations_de_rham --name arithmetic_representations_de_rham --verify"
+    },
+    {
+      "unit_id": "gln-wu-12-eigenvalue_one_quarter_implies_artin",
+      "priority_rank": 12,
+      "target_theorem": "Results.eigenvalue_one_quarter_implies_artin",
+      "challenge_lines": [
+        37647,
+        37648
+      ],
+      "clause_count": 8,
+      "challenge_transitive_deps": 479,
+      "challenge_custom_defs": 417,
+      "challenge_custom_structs": 58,
+      "mathlib_hooks": [
+        "Mathlib.DirichletCharacter",
+        "Mathlib.UpperHalfPlane",
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/eigenvalue_one_quarter_implies_artin.ndjson --targets Results.eigenvalue_one_quarter_implies_artin --name eigenvalue_one_quarter_implies_artin --verify"
+    },
+    {
+      "unit_id": "gln-wu-13-artin_type_implies_artin",
+      "priority_rank": 13,
+      "target_theorem": "Results.artin_type_implies_artin",
+      "challenge_lines": [
+        37684,
+        37684
+      ],
+      "clause_count": 4,
+      "challenge_transitive_deps": 536,
+      "challenge_custom_defs": 447,
+      "challenge_custom_structs": 33,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/artin_type_implies_artin.ndjson --targets Results.artin_type_implies_artin --name artin_type_implies_artin --verify"
+    },
+    {
+      "unit_id": "gln-wu-14-weight_monodromy_theorem",
+      "priority_rank": 14,
+      "target_theorem": "Results.weight_monodromy_theorem",
+      "challenge_lines": [
+        37681,
+        37682
+      ],
+      "clause_count": 4,
+      "challenge_transitive_deps": 560,
+      "challenge_custom_defs": 458,
+      "challenge_custom_structs": 31,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/weight_monodromy_theorem.ndjson --targets Results.weight_monodromy_theorem --name weight_monodromy_theorem --verify"
+    },
+    {
+      "unit_id": "gln-wu-15-purity_and_riemann_hypothesis",
+      "priority_rank": 15,
+      "target_theorem": "Results.purity_and_riemann_hypothesis",
+      "challenge_lines": [
+        37643,
+        37645
+      ],
+      "clause_count": 5,
+      "challenge_transitive_deps": 572,
+      "challenge_custom_defs": 463,
+      "challenge_custom_structs": 64,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/purity_and_riemann_hypothesis.ndjson --targets Results.purity_and_riemann_hypothesis --name purity_and_riemann_hypothesis --verify"
+    },
+    {
+      "unit_id": "gln-wu-16-base_change_induction_strong_artin",
+      "priority_rank": 16,
+      "target_theorem": "Results.base_change_induction_strong_artin",
+      "challenge_lines": [
+        37639,
+        37641
+      ],
+      "clause_count": 7,
+      "challenge_transitive_deps": 610,
+      "challenge_custom_defs": 520,
+      "challenge_custom_structs": 45,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/base_change_induction_strong_artin.ndjson --targets Results.base_change_induction_strong_artin --name base_change_induction_strong_artin --verify"
+    },
+    {
+      "unit_id": "gln-wu-17-cusp_forms_are_covers",
+      "priority_rank": 17,
+      "target_theorem": "Results.cusp_forms_are_covers",
+      "challenge_lines": [
+        37627,
+        37628
+      ],
+      "clause_count": 3,
+      "challenge_transitive_deps": 627,
+      "challenge_custom_defs": 510,
+      "challenge_custom_structs": 93,
+      "mathlib_hooks": [
+        "Mathlib.UpperHalfPlane",
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/cusp_forms_are_covers.ndjson --targets Results.cusp_forms_are_covers --name cusp_forms_are_covers --verify"
+    },
+    {
+      "unit_id": "gln-wu-18-weights_zero_one_iff_abelian_varieties",
+      "priority_rank": 18,
+      "target_theorem": "Results.weights_zero_one_iff_abelian_varieties",
+      "challenge_lines": [
+        37686,
+        37690
+      ],
+      "clause_count": 6,
+      "challenge_transitive_deps": 645,
+      "challenge_custom_defs": 529,
+      "challenge_custom_structs": 66,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/weights_zero_one_iff_abelian_varieties.ndjson --targets Results.weights_zero_one_iff_abelian_varieties --name weights_zero_one_iff_abelian_varieties --verify"
+    },
+    {
+      "unit_id": "gln-wu-19-galois_to_automorphic",
+      "priority_rank": 19,
+      "target_theorem": "Results.galois_to_automorphic",
+      "challenge_lines": [
+        37661,
+        37662
+      ],
+      "clause_count": 3,
+      "challenge_transitive_deps": 654,
+      "challenge_custom_defs": 539,
+      "challenge_custom_structs": 47,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/galois_to_automorphic.ndjson --targets Results.galois_to_automorphic --name galois_to_automorphic --verify"
+    },
+    {
+      "unit_id": "gln-wu-20-riemann_hypothesis_automorphic_and_sato_tate",
+      "priority_rank": 20,
+      "target_theorem": "Results.riemann_hypothesis_automorphic_and_sato_tate",
+      "challenge_lines": [
+        37664,
+        37670
+      ],
+      "clause_count": 4,
+      "challenge_transitive_deps": 691,
+      "challenge_custom_defs": 609,
+      "challenge_custom_structs": 75,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/riemann_hypothesis_automorphic_and_sato_tate.ndjson --targets Results.riemann_hypothesis_automorphic_and_sato_tate --name riemann_hypothesis_automorphic_and_sato_tate --verify"
+    },
+    {
+      "unit_id": "gln-wu-21-automorphic_to_galois",
+      "priority_rank": 21,
+      "target_theorem": "Results.automorphic_to_galois",
+      "challenge_lines": [
+        37672,
+        37675
+      ],
+      "clause_count": 7,
+      "challenge_transitive_deps": 722,
+      "challenge_custom_defs": 588,
+      "challenge_custom_structs": 54,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/automorphic_to_galois.ndjson --targets Results.automorphic_to_galois --name automorphic_to_galois --verify"
+    },
+    {
+      "unit_id": "gln-wu-22-eigenvalueOneQuarter",
+      "priority_rank": 22,
+      "target_theorem": "Results.eigenvalueOneQuarter",
+      "challenge_lines": [
+        37738,
+        37738
+      ],
+      "clause_count": 2,
+      "challenge_transitive_deps": 756,
+      "challenge_custom_defs": 625,
+      "challenge_custom_structs": 71,
+      "mathlib_hooks": [
+        "Mathlib.DirichletCharacter",
+        "Mathlib.UpperHalfPlane",
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/eigenvalueOneQuarter.ndjson --targets Results.eigenvalueOneQuarter --name eigenvalueOneQuarter --verify"
+    },
+    {
+      "unit_id": "gln-wu-23-grandRiemann",
+      "priority_rank": 23,
+      "target_theorem": "Results.grandRiemann",
+      "challenge_lines": [
+        37736,
+        37736
+      ],
+      "clause_count": 2,
+      "challenge_transitive_deps": 758,
+      "challenge_custom_defs": 666,
+      "challenge_custom_structs": 83,
+      "mathlib_hooks": [
+        "Mathlib._root_.RiemannHypothesis",
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/grandRiemann.ndjson --targets Results.grandRiemann --name grandRiemann --verify"
+    },
+    {
+      "unit_id": "gln-wu-24-cusp_forms_equiv_irreducible_representations",
+      "priority_rank": 24,
+      "target_theorem": "Results.cusp_forms_equiv_irreducible_representations",
+      "challenge_lines": [
+        37650,
+        37656
+      ],
+      "clause_count": 13,
+      "challenge_transitive_deps": 897,
+      "challenge_custom_defs": 714,
+      "challenge_custom_structs": 163,
+      "mathlib_hooks": [
+        "Mathlib.DirichletCharacter",
+        "Mathlib.UpperHalfPlane",
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/cusp_forms_equiv_irreducible_representations.ndjson --targets Results.cusp_forms_equiv_irreducible_representations --name cusp_forms_equiv_irreducible_representations --verify"
+    },
+    {
+      "unit_id": "gln-wu-25-hasse_weil_smooth_proper",
+      "priority_rank": 25,
+      "target_theorem": "Results.hasse_weil_smooth_proper",
+      "challenge_lines": [
+        37692,
+        37697
+      ],
+      "clause_count": 5,
+      "challenge_transitive_deps": 914,
+      "challenge_custom_defs": 753,
+      "challenge_custom_structs": 102,
+      "mathlib_hooks": [
+        "Mathlib.AlgebraicGeometry.Scheme",
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/hasse_weil_smooth_proper.ndjson --targets Results.hasse_weil_smooth_proper --name hasse_weil_smooth_proper --verify"
+    },
+    {
+      "unit_id": "gln-wu-26-words",
+      "priority_rank": 26,
+      "target_theorem": "Results.words",
+      "challenge_lines": [
+        37621,
+        37625
+      ],
+      "clause_count": 15,
+      "challenge_transitive_deps": 1025,
+      "challenge_custom_defs": 861,
+      "challenge_custom_structs": 86,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/words.ndjson --targets Results.words --name words --verify"
+    },
+    {
+      "unit_id": "gln-wu-27-automorphyOfMotives",
+      "priority_rank": 27,
+      "target_theorem": "Results.automorphyOfMotives",
+      "challenge_lines": [
+        37734,
+        37734
+      ],
+      "clause_count": 2,
+      "challenge_transitive_deps": 1073,
+      "challenge_custom_defs": 883,
+      "challenge_custom_structs": 109,
+      "mathlib_hooks": [
+        "Mathlib.AlgebraicGeometry.Scheme",
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/automorphyOfMotives.ndjson --targets Results.automorphyOfMotives --name automorphyOfMotives --verify"
+    },
+    {
+      "unit_id": "gln-wu-28-functoriality_all_representations",
+      "priority_rank": 28,
+      "target_theorem": "Results.functoriality_all_representations",
+      "challenge_lines": [
+        37658,
+        37659
+      ],
+      "clause_count": 5,
+      "challenge_transitive_deps": 1138,
+      "challenge_custom_defs": 959,
+      "challenge_custom_structs": 116,
+      "mathlib_hooks": [
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/functoriality_all_representations.ndjson --targets Results.functoriality_all_representations --name functoriality_all_representations --verify"
+    },
+    {
+      "unit_id": "gln-wu-29-riemannForMotives",
+      "priority_rank": 29,
+      "target_theorem": "Results.riemannForMotives",
+      "challenge_lines": [
+        37732,
+        37732
+      ],
+      "clause_count": 3,
+      "challenge_transitive_deps": 1146,
+      "challenge_custom_defs": 938,
+      "challenge_custom_structs": 125,
+      "mathlib_hooks": [
+        "Mathlib.AlgebraicGeometry.Scheme",
+        "Mathlib.NumberField",
+        "Mathlib.HeightOneSpectrum",
+        "Mathlib.Padic"
+      ],
+      "slice_status": "unclaimed",
+      "slice_sha256": null,
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/riemannForMotives.ndjson --targets Results.riemannForMotives --name riemannForMotives --verify"
+    }
+  ]
+}

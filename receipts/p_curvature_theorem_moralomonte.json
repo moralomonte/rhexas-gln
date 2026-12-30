@@ -1,0 +1,69 @@
+{
+  "schema_version": "mega-rhexas-math-receipt/1.0",
+  "submitted_at": "2026-12-30T10:31:16.648491+00:00",
+  "submitter": "Esteban MoraLomonte",
+  "host_platform": "Windows 11 (AMD64)",
+  "rhexas_gln_version": "0.1.0",
+  "target_repo": "constantterm/gln",
+  "target_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "challenge_sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+  "slice": {
+    "slice_name": "p_curvature_theorem",
+    "target_names": [
+      "Results.p_curvature_theorem"
+    ],
+    "resolved_target_ids": {
+      "Results.p_curvature_theorem": 19993319
+    },
+    "missing_targets": [],
+    "source_file": "C:\\rhexas-gln\\data\\exports\\Results-solution.ndjson",
+    "output_file": "C:\\rhexas-gln\\data\\slices\\solution_p_curvature.ndjson",
+    "decl_count": 214116,
+    "expr_count": 65990471,
+    "name_count": 1603840,
+    "level_count": 10468,
+    "line_count": 67818896,
+    "uncompressed_bytes": 3720081366,
+    "sha256": "f2bb701e316a12e978038f022d702f3cf25f9950ee391c6c84ed88fc8197b8da",
+    "passes": 3,
+    "elapsed_s": 3501.66,
+    "fits_con_ron": true
+  },
+  "kernels": {
+    "toolchain_bin": "C:\\Users\\Mora\\.elan\\toolchains\\leanprover--lean4---v4.37.1\\bin",
+    "slice": "C:\\rhexas-gln\\data\\slices\\solution_p_curvature.ndjson",
+    "challenge_slice": "C:\\rhexas-gln\\data\\slices\\challenge_p_curvature.ndjson",
+    "kernels": {
+      "con_ron": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 106.48,
+        "output": "con-ron: accepted 214116 declarations (--verified)"
+      },
+      "con_leche": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 53.75,
+        "output": "con-leche: accepted 214116 declarations (--verified)\n\ncon-leche: stats: phases: parse 11.0s (index 0.5s), check 41.8s\ncon-leche: stats: check pool: 41.820s wall, 32 workers, 214116 records, busy 1333.969s (99.6%); tail 0.112s after the last start, 32 busy then, 0.584s worker-time in it (16.2%)"
+      },
+      "leanchecker": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 1465.28,
+        "output": "Lean default kernel accepts the solution"
+      },
+      "con_ron_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 111.66,
+        "output": "con-ron: accepted 29033 declarations, 1 axioms justified by the solution C:\\rhexas-gln\\data\\slices\\solution_p_curvature.ndjson (214116 declarations accepted) (--verified)\ncon-ron: theorem Results.p_curvature_theorem justified by the solution\n\ncon-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+      },
+      "con_leche_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 58.86,
+        "output": "con-leche: accepted 29033 declarations, 1 axioms justified by the solution C:\\rhexas-gln\\data\\slices\\solution_p_curvature.ndjson (214116 declarations accepted) (--verified)\ncon-leche: theorem Results.p_curvature_theorem justified by the solution\n\ncon-leche: stats: phases: parse 11.1s (index 0.5s), check 42.3s\ncon-leche: stats: check pool: 42.292s wall, 32 workers, 214116 records, busy 1348.176s (99.6%); tail 0.142s after the last start, 32 busy then, 0.690s worker-time in it (15.1%)\ncon-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 54.9s (index 0.3s), check 2.6s\ncon-leche: stats: check pool: 2.619s wall, 32 workers, 29033 records, busy 69.053s (82.3%); tail 0.487s after the last start, 32 busy then, 1.037s worker-time in it (6.6%)"
+      }
+    }
+  }
+}

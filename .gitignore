@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+data/
+tools/
+lean_challenge/.lake/
+*.olean
+*.ilean
+*.trace
+*.ndjson
+*.ndjson.zst
+slices/

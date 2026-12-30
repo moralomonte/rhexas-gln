@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rhexas-gln"
+version = "0.2.0"
+description = "Mega Rhexas Formal Math Observatory — Challenge.lean Spec Auditor, Lean 4 Bridge-Theorem Workbench, and LLVM Streaming NDJSON Export Slicer for constantterm/gln."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+authors = [
+    { name = "Esteban MoraLomonte", email = "mora@moralomonte.com" }
+]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "zstandard>=0.23",
+    "numpy>=2.0",
+    "numba>=0.60",
+    "orjson>=3.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+rhexas-gln = "rhexas_gln.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"rhexas_gln.web" = ["static/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
