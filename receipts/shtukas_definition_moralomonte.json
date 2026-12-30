@@ -1,0 +1,63 @@
+{
+  "schema_version": "mega-rhexas-math-receipt/1.0",
+  "submitted_at": "2026-12-30T15:37:57.552148+00:00",
+  "submitter": "Esteban MoraLomonte",
+  "host_platform": "Windows 11 (AMD64)",
+  "rhexas_gln_version": "0.1.0",
+  "target_repo": "constantterm/gln",
+  "target_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "challenge_sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+  "slice": {
+    "slice_name": "shtukas_definition",
+    "target_names": [
+      "Results.shtukas_definition"
+    ],
+    "resolved_target_ids": {
+      "Results.shtukas_definition": 20243556
+    },
+    "missing_targets": [],
+    "source_file": "C:\\rhexas-gln\\data\\exports\\Results-solution.ndjson",
+    "output_file": "C:\\rhexas-gln\\data\\slices\\solution_shtukas_definition.ndjson",
+    "decl_count": 221906,
+    "expr_count": 75613898,
+    "name_count": 1713765,
+    "level_count": 7144,
+    "line_count": 77556714,
+    "uncompressed_bytes": 4260160811,
+    "sha256": "79336b76e37e8af40fdb9525d1056980f043982ffe96664e4dcc60c3e7645a3a",
+    "passes": 4,
+    "elapsed_s": 3500.03,
+    "fits_con_ron": true
+  },
+  "kernels": {
+    "toolchain_bin": "C:\\Users\\Mora\\.elan\\toolchains\\leanprover--lean4---v4.37.1\\bin",
+    "slice": "C:\\rhexas-gln\\data\\slices\\solution_shtukas_definition.ndjson",
+    "challenge_slice": "C:\\rhexas-gln\\data\\slices\\challenge_shtukas_definition.ndjson",
+    "kernels": {
+      "con_ron": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 110.25,
+        "output": "con-ron: accepted 221906 declarations (--verified)"
+      },
+      "con_ron_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 116.86,
+        "output": "con-ron: accepted 57047 declarations, 234 axioms justified by the solution C:\\rhexas-gln\\data\\slices\\solution_shtukas_definition.ndjson (221906 declarations accepted) (--verified)\ncon-ron: theorem GaussianFoundations.Mat.zero_app justified by the solution\ncon-ron: theorem GaussianFoundations.sup_eq_map justified by the solution\ncon-ron: theorem GaussianFoundations.Ranked.rank_bot justified by the solution\ncon-ron: theorem GaussianFoundations.Ranked.rank_prod justified by the solution\ncon-ron: theorem GaussianFoundations.Lin.Sub.sup_eq_map justified by the solution\ncon-ron: theorem GaussianFoundations.Ranked.rank_map justified by the solution\ncon-ron: theorem GaussianFoundations.Mat.pair_app justified by the solution\ncon-ron: theorem GaussianFoundations.Mat.one_app justified by the solution\ncon-ron: theorem GaussianFoundations.Mat.neg_app justified by the solution\ncon-ron: theorem GaussianFoundations.Lin.Sub.map_le_iff justified by the solution\ncon-ron: theorem GaussianFoundations.Lin.Sub.mem_prod justified by the solution\ncon-ron: theorem GaussianFoundations.Mat.add_app justified by the solution\ncon-ron: theorem GaussianFoundations.Mat.pull_app justified by the solution\ncon-ron: theorem GaussianFoundations.Lin.Sub.instAddSubgroupClassForallM justified by the solution\ncon-ron: theorem GaussianFoundations.Hom.map_inf justified by the solution\ncon-ron: theorem GaussianFoundations.excess_self\u2083 justified by the solution\ncon-ron: theorem GaussianFoundations.excess_triangle\u2084 justified by the solution\ncon-ron: theorem GaussianFoundations.excess_eq_zero\u2082 justified by the solution\ncon-ron: theorem GaussianFoundations.exc_nonneg justified by the solution\ncon-ron: theorem GaussianFoundations.ht_inf_le justified by the solution\ncon-ron: theorem GaussianFoundations.ht_map_le justified by the solution\ncon-ron: theorem GaussianFoundations.ht_comap_le justified by the solution\ncon-ron: theorem GaussianFoundations.Mat.app_natural justified by the solution\ncon-ron: theorem GaussianFou"
+      },
+      "con_leche": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 58.81,
+        "output": "con-leche: accepted 221906 declarations (--verified)\n\ncon-leche: stats: phases: parse 11.7s (index 0.7s), check 46.5s\ncon-leche: stats: check pool: 46.533s wall, 32 workers, 221906 records, busy 1481.036s (99.4%); tail 0.249s after the last start, 32 busy then, 1.342s worker-time in it (16.8%)"
+      },
+      "con_leche_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 67.74,
+        "output": "con-leche: accepted 57047 declarations, 234 axioms justified by the solution C:\\rhexas-gln\\data\\slices\\solution_shtukas_definition.ndjson (221906 declarations accepted) (--verified)\ncon-leche: theorem GaussianFoundations.Mat.zero_app justified by the solution\ncon-leche: theorem GaussianFoundations.sup_eq_map justified by the solution\ncon-leche: theorem GaussianFoundations.Ranked.rank_bot justified by the solution\ncon-leche: theorem GaussianFoundations.Ranked.rank_prod justified by the solution\ncon-leche: theorem GaussianFoundations.Lin.Sub.sup_eq_map justified by the solution\ncon-leche: theorem GaussianFoundations.Ranked.rank_map justified by the solution\ncon-leche: theorem GaussianFoundations.Mat.pair_app justified by the solution\ncon-leche: theorem GaussianFoundations.Mat.one_app justified by the solution\ncon-leche: theorem GaussianFoundations.Mat.neg_app justified by the solution\ncon-leche: theorem GaussianFoundations.Lin.Sub.map_le_iff justified by the solution\ncon-leche: theorem GaussianFoundations.Lin.Sub.mem_prod justified by the solution\ncon-leche: theorem GaussianFoundations.Mat.add_app justified by the solution\ncon-leche: theorem GaussianFoundations.Mat.pull_app justified by the solution\ncon-leche: theorem GaussianFoundations.Lin.Sub.instAddSubgroupClassForallM justified by the solution\ncon-leche: theorem GaussianFoundations.Hom.map_inf justified by the solution\ncon-leche: theorem GaussianFoundations.excess_self\u2083 justified by the solution\ncon-leche: theorem GaussianFoundations.excess_triangle\u2084 justified by the solution\ncon-leche: theorem GaussianFoundations.excess_eq_zero\u2082 justified by the solution\ncon-leche: theorem GaussianFoundations.exc_nonneg justified by the solution\ncon-leche: theorem GaussianFoundations.ht_inf_le justified by the solution\ncon-leche: theorem GaussianFoundations.ht_map_le justified by the solution\ncon-leche: theorem GaussianFoundations.ht_comap_le justified by the solution\ncon-leche: theorem GaussianFoundations.Mat.app_natural justif"
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": "mega-rhexas-math-wu/1.0",
-  "generated_at": "2026-12-30T14:31:27.840568+00:00",
+  "generated_at": "2026-12-30T15:37:57.574627+00:00",
   "generator": "rhexas-gln/0.1.0",
   "target_repo": "constantterm/gln",
   "target_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
@@ -107,8 +107,8 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
-      "slice_sha256": null,
+      "slice_status": "passed (cmp: passed)",
+      "slice_sha256": "79336b76e37e8af40fdb9525d1056980f043982ffe96664e4dcc60c3e7645a3a",
       "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/shtukas_definition.ndjson --targets Results.shtukas_definition --name shtukas_definition --verify"
     },
     {
