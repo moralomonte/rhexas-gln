@@ -8,11 +8,16 @@ Independent statement-fidelity auditor, Lean 4 bridge-theorem workbench, and str
 
 ---
 
-## Headline Verified Result: First Independent `con-ron` + `con-ron --compare` Verdict on `constantterm/gln`
+## Headline Verified Results: Independent `con-ron` + `con-ron --compare` Verdicts (`2 / 29` Headlines)
 
 On Andrew V. Sutherland's MIT check server, `con-ron` and `con-ron --compare` returned **`no verdict`** on the monolithic 99.74 GB (`1,714,615,667`-line, `2,314,919`-declaration) export because it exceeded `con-ron`'s expression arena at 69% (`declined: arena: expr constructor at capacity`). Sutherland noted that *"Checking the whole export with con-ron needs it to be split into smaller exports, which has not been done."*
 
-Using **`rhexas-gln`** on a **32 GB RAM consumer Windows PC**, we streamed Sutherland's SHA-256-verified 99.74 GB `Results-solution.ndjson` (`c3072ccc...`) using only **308.6 MB** of bitset + `rank1` succinct-index RAM, sliced the minimal self-contained dependency cone for **`Results.p_curvature_theorem`** (the Grothendieck–Katz $p$-curvature conjecture: **`214,116` declarations**, **`65,990,471` expressions**, **`3.55 GB`** — 3.9% of the full export), and verified it across **all five independent Lean 4 kernel checks**:
+Using **`rhexas-gln`** on a **32 GB RAM consumer Windows PC**, we streamed Sutherland's SHA-256-verified 99.74 GB `Results-solution.ndjson` (`c3072ccc...`) using only **308.6 MB** of bitset + `rank1` succinct-index RAM, sliced minimal self-contained dependency cones, and verified **2 headline theorems** end-to-end across independent Lean 4 kernels:
+
+### 1. `Results.p_curvature_theorem` (Grothendieck–Katz $p$-curvature conjecture — 5/5 kernels)
+- **Slice**: `214,116` declarations, `65,990,471` expressions, `3,720,081,366` bytes (`3.46 GiB` — 3.7% of full export)
+- **Slice SHA-256**: `f2bb701e316a12e978038f022d702f3cf25f9950ee391c6c84ed88fc8197b8da`
+- **Receipt**: [`receipts/p_curvature_theorem_moralomonte.json`](receipts/p_curvature_theorem_moralomonte.json)
 
 | Check (Lean `v4.37.1`) | Verdict | Wall Time | Output |
 | --- | --- | ---: | --- |
@@ -22,7 +27,17 @@ Using **`rhexas-gln`** on a **32 GB RAM consumer Windows PC**, we streamed Suthe
 | `con-leche --compare` | **PASS (`exit 0`)** | 58.9 s | `con-leche: theorem Results.p_curvature_theorem justified by the solution` |
 | `leanchecker` | **PASS (`exit 0`)** | 1465.3 s | `Lean default kernel accepts the solution` |
 
-Full cryptographic receipt: [`receipts/p_curvature_theorem_moralomonte.json`](receipts/p_curvature_theorem_moralomonte.json) (`slice sha256: f2bb701e316a12e978038f022d702f3cf25f9950ee391c6c84ed88fc8197b8da`).
+### 2. `Results.arthurForm` (Arthur's Endoscopic Classification / Global Arthur Packets — 4/4 fast kernels)
+- **Slice**: `197,008` declarations, `65,941,173` expressions, `3,690,948,180` bytes (`3.44 GiB` — 3.7% of full export)
+- **Slice SHA-256**: `690732fe833ec3c686752e8aed928f3a486966d786394cb8abbb7ffe80dbc4ed`
+- **Receipt**: [`receipts/arthurForm_moralomonte.json`](receipts/arthurForm_moralomonte.json)
+
+| Check (Lean `v4.37.1`) | Verdict | Wall Time | Output |
+| --- | --- | ---: | --- |
+| `con-ron` | **PASS (`exit 0`)** | 118.8 s | `con-ron: accepted 197008 declarations (--verified)` |
+| `con-ron --compare` | **PASS (`exit 0`)** | 121.0 s | `con-ron: accepted 37662 declarations, 3 axioms justified by the solution` (`ArthurParameters.Chevalley.matrixAt_exp`, `ArthurParameters.Split.matrixAt_torus`, `Results.arthurForm`) |
+| `con-leche` | **PASS (`exit 0`)** | 73.7 s | `con-leche: accepted 197008 declarations (--verified)` |
+| `con-leche --compare` | **PASS (`exit 0`)** | 78.6 s | `con-leche: accepted 37662 declarations, 3 axioms justified by the solution` |
 
 ---
 
@@ -51,9 +66,9 @@ Full cryptographic receipt: [`receipts/p_curvature_theorem_moralomonte.json`](re
 
 ---
 
-## Join the Distributed `con-ron` Verification (28 Remaining Work Units)
+## Join the Distributed `con-ron` Verification (27 Remaining Work Units)
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`reports/distributed_work_units.json`](reports/distributed_work_units.json). Any machine with **16–32 GB RAM** (plus ~120 GB temporary scratch disk if slicing from Sutherland's `.zst`, or <10 GB if verifying a pre-sliced bundle) can independently verify one of the remaining 28 `Results.*` headline theorems with **`con-ron` + `con-ron --compare`** and submit a 2 KB JSON receipt via Pull Request. Two independent matching SHA-256 receipts promote a theorem to **2-of-2 Independently Confirmed**.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`reports/distributed_work_units.json`](reports/distributed_work_units.json). Any machine with **16–32 GB RAM** (plus ~120 GB temporary scratch disk if slicing from Sutherland's `.zst`, or <10 GB if verifying a pre-sliced bundle) can independently verify one of the remaining 27 `Results.*` headline theorems with **`con-ron` + `con-ron --compare`** and submit a 2 KB JSON receipt via Pull Request. Two independent matching SHA-256 receipts promote a theorem to **2-of-2 Independently Confirmed**.
 
 ```bash
 # 1. Install rhexas-gln (Python 3.11+)
@@ -73,11 +88,12 @@ rhexas-gln decompress-export --source Results-solution.ndjson.zst --output Resul
 #    (use --skip-leanchecker for a fast ~3-5 minute con-ron + con-leche run!)
 rhexas-gln slice-ndjson \
   --source Results-solution.ndjson \
-  --output slices/arthurForm.ndjson \
-  --targets Results.arthurForm \
-  --name arthurForm \
+  --output slices/genericTempered.ndjson \
+  --targets Results.genericTempered \
+  --name genericTempered \
   --verify \
-  --compare-challenge data/slices/challenge_arthurForm.ndjson \
-  --receipt receipts/arthurForm_<your_handle>.json \
+  --skip-leanchecker \
+  --compare-challenge data/slices/challenge_genericTempered.ndjson \
+  --receipt receipts/genericTempered_<your_handle>.json \
   --submitter "<your_handle>"
 ```

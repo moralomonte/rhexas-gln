@@ -33,36 +33,34 @@ Pinned target: `constantterm/gln@2e2c0bfdd88e` | MIT reference: https://math.mit
 
 ## 2. Lean Zulip Verification Post
 
-> **Per-theorem `con-ron` / `con-ron --compare` verification of `constantterm/gln` on 32 GB consumer hardware**
+> **Per-theorem `con-ron` / `con-ron --compare` verification of `constantterm/gln` on 32 GB consumer hardware (`2 / 29` headline theorems verified)**
 >
 > On Andrew Sutherland's MIT verification page (`math.mit.edu/~drew/gln/`), `con-ron` and `con-ron --compare` hit `arena: expr constructor at capacity` at 69% of the 99.74 GB export (`1.71B` lines) and needed smaller split exports.
 >
-> We wrote a streaming reverse-topological bitset slicer with succinct `rank1` dense ID renumbering (`~309 MB` bitset+rank RAM on the full 99.74 GB file) and ran our first real slice for **`Results.p_curvature_theorem`** (`214,116` decls, `65.99M` exprs, `3.55 GB`):
-> - `con-ron`: **PASS** (`106.5 s`)
-> - `con-ron --compare` (against locally exported `Challenge.lean` slice): **PASS** (`111.7 s`, `theorem Results.p_curvature_theorem justified by the solution`)
-> - `con-leche` + `con-leche --compare` + `leanchecker`: all **PASS**
-> - Plus a zero-`sorryAx` bridge theorem in Lean `v4.34.1` showing `Results.p_curvature_theorem` implies the classical Grothendieck–Katz $p$-curvature statement over `ℚ[X]` directly in Mathlib (`[propext, Classical.choice, Quot.sound]`).
+> We wrote a streaming reverse-topological bitset slicer with succinct `rank1` dense ID renumbering (`~309 MB` bitset+rank RAM on the full 99.74 GB file) and have now independently verified our first two headline slices against locally exported `Challenge.lean` cones (all `con-ron` / `con-leche` checks `exit 0`):
+> 1. **`Results.p_curvature_theorem`** (`214,116` decls, `65.99M` exprs, `3.46 GiB`): `con-ron` (`106.5 s`), `con-ron --compare` (`111.7 s`), `con-leche`, `con-leche --compare`, `leanchecker` — **5/5 PASS**, plus a zero-`sorryAx` Lean `v4.34.1` bridge proof into Mathlib `Polynomial`/`PowerSeries`/`IsAlgebraic`.
+> 2. **`Results.arthurForm`** (`197,008` decls, `65.94M` exprs, `3.44 GiB`): `con-ron` (`118.8 s`), `con-ron --compare` (`121.0 s`, justifying `Results.arthurForm` + `ArthurParameters.Chevalley.matrixAt_exp` + `ArthurParameters.Split.matrixAt_torus`), `con-leche` (`73.7 s`), `con-leche --compare` (`78.6 s`) — **4/4 PASS**.
 >
-> If anyone with 16–32 GB RAM wants to help close the remaining 28 `Results.*` theorems with `con-ron --compare` (2-of-2 independent receipts), the slicer, receipts, and work-unit list are up at https://github.com/moralomonte/rhexas-gln (dashboard: https://megarhexas.com/gln).
+> If anyone with 16–32 GB RAM wants to help close the remaining 27 `Results.*` theorems with `con-ron --compare` (2-of-2 independent receipts), the slicer, receipts, and work-unit board are live at https://github.com/moralomonte/rhexas-gln and https://megarhexas.com/gln.
 
 ---
 
 ## 3. X Thread Draft
 
 > **Tweet 1**:
-> We just ran the first independent `con-ron` + `con-ron --compare` verification on a headline theorem of the viral 18.2M-line `constantterm/gln` Lean 4 proof drop — on a single 32 GB consumer Windows PC.
+> We just ran independent `con-ron` + `con-ron --compare` verification on the first TWO headline theorems of the viral 18.2M-line `constantterm/gln` Lean 4 proof drop — on a single 32 GB consumer Windows PC.
 >
-> Target: `Results.p_curvature_theorem` (Grothendieck–Katz $p$-curvature conjecture).
-> Result: **5/5 independent Lean 4 kernels PASSED** (`con-ron`, `con-ron --compare`, `con-leche`, `con-leche --compare`, `leanchecker`).
+> ✅ `Results.p_curvature_theorem` (Grothendieck–Katz p-curvature): **5/5 kernels PASSED**
+> ✅ `Results.arthurForm` (Arthur's global packets): **4/4 fast kernels PASSED** (all 3 Challenge axioms in cone justified)
 >
 > Live board & tool: https://megarhexas.com/gln 🧵👇
 >
 > **Tweet 2**:
-> Why this was still open:
-> On MIT’s 1.5 TB verification server (`math.mit.edu/~drew/gln/`), `con-ron` overflowed its expression arena at 69% of the monolithic 99.74 GB (1.71 billion line) export. Splitting it into smaller valid exports hadn't been done yet.
+> Why `con-ron` was still open:
+> On MIT’s 1.5 TB check server (`math.mit.edu/~drew/gln/`), `con-ron` overflowed its expression arena at 69% of the monolithic 99.74 GB (1.71 billion line) export. Splitting it into smaller valid exports hadn't been done yet.
 >
-> Our streaming LLVM bitset + `rank1` slicer shrinks `Results.p_curvature_theorem` from 99.74 GB → **3.55 GB** (`214,116` declarations) using only **308.6 MB** of bitset RAM.
-> `con-ron` checked all 214,116 declarations in **106 s**, and `con-ron --compare` confirmed `Results.p_curvature_theorem justified by the solution` in **111 s**.
+> Our streaming LLVM bitset + `rank1` slicer shrinks each theorem from 99.74 GB → **~3.45 GiB** (~200K declarations) using only **308.6 MB** of bitset RAM.
+> `con-ron` and `con-ron --compare` then verify each slice in **~2 minutes** on a home desktop.
 >
 > **Tweet 3**:
 > We also audited all 37,779 lines of `Challenge.lean`:
@@ -71,8 +69,8 @@ Pinned target: `constantterm/gln@2e2c0bfdd88e` | MIT reference: https://math.mit
 > - Caught 1 additional minor continuity looseness beyond Issue #118: `Purity.IsIntegralSummand` (L31715) uses a bare monoid hom for `U'` instead of `Rep F ℓ d`.
 >
 > **Tweet 4**:
-> **Want to help verify the remaining 28 headline theorems (`Results.grandRiemann`, `Results.ramanujan_selberg`, `Results.arthurForm`, etc.)?**
-> Anyone with 16–32 GB RAM can claim a work unit, run `rhexas-gln slice-ndjson --verify --compare-challenge`, and PR a 2 KB SHA-256 receipt (2-of-2 independent confirmation).
+> **Want to help verify the remaining 27 headline theorems (`Results.genericTempered`, `Results.grandRiemann`, `Results.ramanujan_selberg`, etc.)?**
+> Anyone with 16–32 GB RAM can claim a work unit on our live board, run `rhexas-gln slice-ndjson --verify --compare-challenge`, and PR a 4 KB SHA-256 receipt (2-of-2 independent confirmation).
 >
 > Repo: https://github.com/moralomonte/rhexas-gln
 > Live tracker: https://megarhexas.com/gln

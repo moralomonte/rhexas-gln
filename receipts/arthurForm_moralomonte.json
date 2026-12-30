@@ -1,0 +1,63 @@
+{
+  "schema_version": "mega-rhexas-math-receipt/1.0",
+  "submitted_at": "2026-12-30T11:45:31.956208+00:00",
+  "submitter": "Esteban MoraLomonte",
+  "host_platform": "Windows 11 (AMD64)",
+  "rhexas_gln_version": "0.1.0",
+  "target_repo": "constantterm/gln",
+  "target_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "challenge_sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+  "slice": {
+    "slice_name": "arthurForm",
+    "target_names": [
+      "Results.arthurForm"
+    ],
+    "resolved_target_ids": {
+      "Results.arthurForm": 20489671
+    },
+    "missing_targets": [],
+    "source_file": "C:\\rhexas-gln\\data\\exports\\Results-solution.ndjson",
+    "output_file": "C:\\rhexas-gln\\data\\slices\\solution_arthurForm.ndjson",
+    "decl_count": 197008,
+    "expr_count": 65941173,
+    "name_count": 1460512,
+    "level_count": 10262,
+    "line_count": 67608956,
+    "uncompressed_bytes": 3690948180,
+    "sha256": "690732fe833ec3c686752e8aed928f3a486966d786394cb8abbb7ffe80dbc4ed",
+    "passes": 3,
+    "elapsed_s": 2774.64,
+    "fits_con_ron": true
+  },
+  "kernels": {
+    "toolchain_bin": "C:\\Users\\Mora\\.elan\\toolchains\\leanprover--lean4---v4.37.1\\bin",
+    "slice": "C:\\rhexas-gln\\data\\slices\\solution_arthurForm.ndjson",
+    "challenge_slice": "C:\\rhexas-gln\\data\\slices\\challenge_arthurForm.ndjson",
+    "kernels": {
+      "con_ron": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 118.81,
+        "output": "con-ron: accepted 197008 declarations (--verified)"
+      },
+      "con_ron_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 121.01,
+        "output": "con-ron: accepted 37662 declarations, 3 axioms justified by the solution C:\\rhexas-gln\\data\\slices\\solution_arthurForm.ndjson (197008 declarations accepted) (--verified)\ncon-ron: theorem ArthurParameters.Chevalley.matrixAt_exp justified by the solution\ncon-ron: theorem ArthurParameters.Split.matrixAt_torus justified by the solution\ncon-ron: theorem Results.arthurForm justified by the solution\n\ncon-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+      },
+      "con_leche": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 73.74,
+        "output": "con-leche: accepted 197008 declarations (--verified)\n\ncon-leche: stats: phases: parse 10.8s (index 0.6s), check 62.3s\ncon-leche: stats: check pool: 62.382s wall, 32 workers, 197008 records, busy 1869.944s (93.6%); tail 4.134s after the last start, 32 busy then, 7.291s worker-time in it (5.5%)\ncon-leche: stats: slowest checks: 10.798s theorem ArthurParameters.Tower.Match.Net.gives (#190770)"
+      },
+      "con_leche_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 78.62,
+        "output": "con-leche: accepted 37662 declarations, 3 axioms justified by the solution C:\\rhexas-gln\\data\\slices\\solution_arthurForm.ndjson (197008 declarations accepted) (--verified)\ncon-leche: theorem ArthurParameters.Chevalley.matrixAt_exp justified by the solution\ncon-leche: theorem ArthurParameters.Split.matrixAt_torus justified by the solution\ncon-leche: theorem Results.arthurForm justified by the solution\n\ncon-leche: stats: phases: parse 11.7s (index 0.6s), check 61.7s\ncon-leche: stats: check pool: 61.751s wall, 32 workers, 197008 records, busy 1863.977s (94.3%); tail 3.684s after the last start, 32 busy then, 7.191s worker-time in it (6.0%)\ncon-leche: stats: slowest checks: 10.869s theorem ArthurParameters.Tower.Match.Net.gives (#190770)\ncon-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 75.1s (index 0.2s), check 2.1s\ncon-leche: stats: check pool: 2.121s wall, 32 workers, 37662 records, busy 62.279s (91.7%); tail 0.185s after the last start, 32 busy then, 0.570s worker-time in it (9.6%)"
+      }
+    }
+  }
+}

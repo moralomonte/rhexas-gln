@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T10:32:26.284100+00:00",
+  "generated_at": "2026-12-30T11:45:46.909029+00:00",
   "author": {
     "name": "Esteban MoraLomonte",
     "affiliation": "Independent Researcher",
@@ -1777,6 +1777,24 @@
       "con_ron_status": "passed (cmp: passed)",
       "con_leche_status": "passed (cmp: passed)",
       "created_at": "2026-12-30T10:01:20.528406+00:00"
+    },
+    {
+      "id": 4,
+      "slice_name": "arthurForm",
+      "target_names_json": "[\"Results.arthurForm\"]",
+      "source_file": "C:\\rhexas-gln\\data\\exports\\Results-solution.ndjson",
+      "output_file": "C:\\rhexas-gln\\data\\slices\\solution_arthurForm.ndjson",
+      "decl_count": 197008,
+      "expr_count": 65941173,
+      "name_count": 1460512,
+      "level_count": 10262,
+      "line_count": 67608956,
+      "uncompressed_bytes": 3690948180,
+      "sha256": "690732fe833ec3c686752e8aed928f3a486966d786394cb8abbb7ffe80dbc4ed",
+      "fits_con_ron": 1,
+      "con_ron_status": "passed (cmp: passed)",
+      "con_leche_status": "passed (cmp: passed)",
+      "created_at": "2026-12-30T11:38:59.652348+00:00"
     }
   ]
 }
