@@ -1,6 +1,6 @@
 {
   "schema_version": "mega-rhexas-math-wu/1.0",
-  "generated_at": "2026-12-30T13:40:11.134372+00:00",
+  "generated_at": "2026-12-30T14:31:27.840568+00:00",
   "generator": "rhexas-gln/0.1.0",
   "target_repo": "constantterm/gln",
   "target_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
@@ -86,8 +86,8 @@
         "Mathlib.NumberField",
         "Mathlib.HeightOneSpectrum"
       ],
-      "slice_status": "unclaimed",
-      "slice_sha256": null,
+      "slice_status": "passed (cmp: passed)",
+      "slice_sha256": "3fa40eaf02b6bb25f9eb098db24f0d34022b5c61a8d66f004482b241d37f9756",
       "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/points_are_zeros_definition.ndjson --targets Results.points_are_zeros_definition --name points_are_zeros_definition --verify"
     },
     {

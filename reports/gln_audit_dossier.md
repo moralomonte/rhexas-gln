@@ -3,7 +3,7 @@
 - **Author**: Esteban MoraLomonte (Independent Researcher, ORCID `0009-0006-8838-7140`)
 - **Target**: [`constantterm/gln@2e2c0bfdd88e`](https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474)
 - **MIT Independent Verification Reference**: https://math.mit.edu/~drew/gln/
-- **Generated (UTC)**: `2026-12-30T13:40:11.141897+00:00`
+- **Generated (UTC)**: `2026-12-30T14:31:27.847071+00:00`
 
 ## 1. Cryptographic Provenance & Inventory
 
@@ -138,3 +138,4 @@ Summary by rule: `{"META_COMMAND": 4, "CLASSICAL_CHOICE_IN_DEF": 36, "ASYMMETRIC
 | `p_curvature_theorem` | `["Results.p_curvature_theorem"]` | 214,116 | 65,990,471 | 67,818,896 | 3,547.7 | True | `passed (cmp: passed)` |
 | `arthurForm` | `["Results.arthurForm"]` | 197,008 | 65,941,173 | 67,608,956 | 3,520.0 | True | `passed (cmp: passed)` |
 | `genericTempered` | `["Results.genericTempered"]` | 196,844 | 66,502,843 | 68,169,718 | 3,548.2 | True | `passed (cmp: passed)` |
+| `points_are_zeros_definition` | `["Results.points_are_zeros_definition"]` | 163,270 | 51,865,006 | 53,301,195 | 2,783.9 | True | `passed (cmp: passed)` |
