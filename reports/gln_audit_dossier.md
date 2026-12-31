@@ -3,7 +3,7 @@
 - **Author**: Esteban MoraLomonte (Independent Researcher, ORCID `0009-0006-8838-7140`)
 - **Target**: [`constantterm/gln@2e2c0bfdd88e`](https://github.com/constantterm/gln/tree/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474)
 - **MIT Independent Verification Reference**: https://math.mit.edu/~drew/gln/
-- **Generated (UTC)**: `2026-12-30T15:37:57.585151+00:00`
+- **Generated (UTC)**: `2026-12-31T06:32:37.054090+00:00`
 
 ## 1. Cryptographic Provenance & Inventory
 
@@ -140,3 +140,4 @@ Summary by rule: `{"META_COMMAND": 4, "CLASSICAL_CHOICE_IN_DEF": 36, "ASYMMETRIC
 | `genericTempered` | `["Results.genericTempered"]` | 196,844 | 66,502,843 | 68,169,718 | 3,548.2 | True | `passed (cmp: passed)` |
 | `points_are_zeros_definition` | `["Results.points_are_zeros_definition"]` | 163,270 | 51,865,006 | 53,301,195 | 2,783.9 | True | `passed (cmp: passed)` |
 | `shtukas_definition` | `["Results.shtukas_definition"]` | 221,906 | 75,613,898 | 77,556,714 | 4,062.8 | True | `passed (cmp: passed)` |
+| `periodRings` | `["Results.periodRings"]` | 67,206 | 12,956,049 | 13,466,098 | 683.8 | True | `passed (cmp: passed)` |

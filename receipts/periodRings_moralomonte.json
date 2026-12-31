@@ -1,0 +1,63 @@
+{
+  "schema_version": "mega-rhexas-math-receipt/1.0",
+  "submitted_at": "2026-12-31T06:32:16.376063+00:00",
+  "submitter": "Esteban MoraLomonte",
+  "host_platform": "Windows 11 (AMD64)",
+  "rhexas_gln_version": "0.1.0",
+  "target_repo": "constantterm/gln",
+  "target_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "challenge_sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+  "slice": {
+    "slice_name": "periodRings",
+    "target_names": [
+      "Results.periodRings"
+    ],
+    "resolved_target_ids": {
+      "Results.periodRings": 20243557
+    },
+    "missing_targets": [],
+    "source_file": "C:\\rhexas-gln\\data\\exports\\Results-solution.ndjson",
+    "output_file": "C:\\rhexas-gln\\data\\slices\\solution_periodRings.ndjson",
+    "decl_count": 67206,
+    "expr_count": 12956049,
+    "name_count": 438628,
+    "level_count": 4214,
+    "line_count": 13466098,
+    "uncompressed_bytes": 716980304,
+    "sha256": "9011c4872147e782eb41a609c8b79bea953627f26ef56344748a8e5922df07ea",
+    "passes": 3,
+    "elapsed_s": 2536.86,
+    "fits_con_ron": true
+  },
+  "kernels": {
+    "toolchain_bin": "C:\\Users\\Mora\\.elan\\toolchains\\leanprover--lean4---v4.37.1\\bin",
+    "slice": "C:\\rhexas-gln\\data\\slices\\solution_periodRings.ndjson",
+    "challenge_slice": "C:\\rhexas-gln\\data\\slices\\challenge_periodRings.ndjson",
+    "kernels": {
+      "con_ron": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 20.86,
+        "output": "con-ron: accepted 67206 declarations (--verified)"
+      },
+      "con_ron_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 27.2,
+        "output": "con-ron: accepted 42416 declarations, 52 axioms justified by the solution C:\\rhexas-gln\\data\\slices\\solution_periodRings.ndjson (67206 declarations accepted) (--verified)\ncon-ron: theorem PadicHodge.instFactNotIsUnitPadicComplexIntegers\u2083Cast justified by the solution\ncon-ron: theorem PadicHodge.instIsAdicCompletePadicComplexIntegers\u2083SpanSingletonSetCast justified by the solution\ncon-ron: theorem PadicHodge.p_ne_zero justified by the solution\ncon-ron: theorem PadicHodge.factorPow_comp_completionLevel justified by the solution\ncon-ron: theorem PadicHodge.instAwayAinfCastAinfP justified by the solution\ncon-ron: theorem PadicHodge.instAwayAinfWithCoefficientsCastRP justified by the solution\ncon-ron: theorem PadicHodge.kerP_le justified by the solution\ncon-ron: theorem PadicHodge.G.jD_padicInt_bijective justified by the solution\ncon-ron: theorem PadicHodge.ex_iota justified by the solution\ncon-ron: theorem PadicHodge.G.coef_padicInt\u2082 justified by the solution\ncon-ron: theorem PadicHodge.iP_mem_M0_of_mem_Acris0 justified by the solution\ncon-ron: theorem PadicHodge.isometry_gal justified by the solution\ncon-ron: theorem PadicHodge.mem_padicComplexInt_iff_norm_le_one\u2083 justified by the solution\ncon-ron: theorem PadicHodge.norm_\u03c3C justified by the solution\ncon-ron: theorem PadicHodge.instIsDomainFl justified by the solution\ncon-ron: theorem PadicHodge.Good.mem justified by the solution\ncon-ron: theorem PadicHodge.wittVector_map_padicInt justified by the solution\ncon-ron: theorem PadicHodge.good_\u03c6 justified by the solution\ncon-ron: theorem PadicHodge.good_\u03c3 justified by the solution\ncon-ron: theorem PadicHodge.instIsLocalizationAcrisMuMonBcris justified by the solution\ncon-ron: theorem PadicHodge.ainfExtension_algebraMap_of_good justified by the solution\ncon-ron: theorem PadicHodge.G.instIsDomainBdRPlus justified by the solution\ncon-ron: theorem PadicHodge.ker_\u03c3 justified by the solution\ncon-ron: theorem PadicHodge.instAwayAmaxWithCoefficientsCastBmaxPlusWithCoefficients justi"
+      },
+      "con_leche": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 14.98,
+        "output": "con-leche: accepted 67206 declarations (--verified)\n\ncon-leche: stats: phases: parse 1.9s (index 0.1s), check 12.3s\ncon-leche: stats: check pool: 12.351s wall, 32 workers, 67206 records, busy 382.800s (96.8%); tail 0.512s after the last start, 32 busy then, 4.275s worker-time in it (26.0%)"
+      },
+      "con_leche_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 21.17,
+        "output": "con-leche: accepted 42416 declarations, 52 axioms justified by the solution C:\\rhexas-gln\\data\\slices\\solution_periodRings.ndjson (67206 declarations accepted) (--verified)\ncon-leche: theorem PadicHodge.instFactNotIsUnitPadicComplexIntegers\u2083Cast justified by the solution\ncon-leche: theorem PadicHodge.instIsAdicCompletePadicComplexIntegers\u2083SpanSingletonSetCast justified by the solution\ncon-leche: theorem PadicHodge.p_ne_zero justified by the solution\ncon-leche: theorem PadicHodge.factorPow_comp_completionLevel justified by the solution\ncon-leche: theorem PadicHodge.instAwayAinfCastAinfP justified by the solution\ncon-leche: theorem PadicHodge.instAwayAinfWithCoefficientsCastRP justified by the solution\ncon-leche: theorem PadicHodge.kerP_le justified by the solution\ncon-leche: theorem PadicHodge.G.jD_padicInt_bijective justified by the solution\ncon-leche: theorem PadicHodge.ex_iota justified by the solution\ncon-leche: theorem PadicHodge.G.coef_padicInt\u2082 justified by the solution\ncon-leche: theorem PadicHodge.iP_mem_M0_of_mem_Acris0 justified by the solution\ncon-leche: theorem PadicHodge.isometry_gal justified by the solution\ncon-leche: theorem PadicHodge.mem_padicComplexInt_iff_norm_le_one\u2083 justified by the solution\ncon-leche: theorem PadicHodge.norm_\u03c3C justified by the solution\ncon-leche: theorem PadicHodge.instIsDomainFl justified by the solution\ncon-leche: theorem PadicHodge.Good.mem justified by the solution\ncon-leche: theorem PadicHodge.wittVector_map_padicInt justified by the solution\ncon-leche: theorem PadicHodge.good_\u03c6 justified by the solution\ncon-leche: theorem PadicHodge.good_\u03c3 justified by the solution\ncon-leche: theorem PadicHodge.instIsLocalizationAcrisMuMonBcris justified by the solution\ncon-leche: theorem PadicHodge.ainfExtension_algebraMap_of_good justified by the solution\ncon-leche: theorem PadicHodge.G.instIsDomainBdRPlus justified by the solution\ncon-leche: theorem PadicHodge.ker_\u03c3 justified by the solution\ncon-leche: theorem PadicHodge.instAwayAmax"
+      }
+    }
+  }
+}

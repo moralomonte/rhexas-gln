@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from rhexas_gln.distributed import load_receipt_consensus
 from rhexas_gln.grinder import (
     _find_challenge_slice,
     _load_completed_theorems,
@@ -61,3 +62,35 @@ def test_find_challenge_slice_legacy_fallback(tmp_path: Path) -> None:
     legacy.write_bytes(b"x" * 2048)
     found = _find_challenge_slice("riemann_hypothesis_standard_and_pairs", tmp_path)
     assert found == legacy
+
+
+def test_load_receipt_consensus_2_of_2(tmp_path: Path) -> None:
+    for who, fname in (("Esteban MoraLomonte", "a_m.json"), ("CYBELYSIA", "a_c.json")):
+        (tmp_path / fname).write_text(
+            json.dumps(
+                {
+                    "submitter": who,
+                    "host_platform": "TestOS",
+                    "submitted_at": "2026-12-31T00:00:00+00:00",
+                    "slice": {
+                        "slice_name": "arthurForm",
+                        "target_names": ["Results.arthurForm"],
+                        "sha256": "deadbeef",
+                        "decl_count": 10,
+                        "expr_count": 20,
+                        "line_count": 30,
+                        "uncompressed_bytes": 4096,
+                    },
+                    "kernels": {
+                        "kernels": {
+                            "con_ron": {"status": "passed", "elapsed_s": 1.0, "output": "ok"},
+                            "con_ron_compare": {"status": "passed", "elapsed_s": 1.1, "output": "ok"},
+                        }
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+    cons = load_receipt_consensus(tmp_path)
+    assert cons["Results.arthurForm"]["confirmations"] == 2
+    assert set(cons["Results.arthurForm"]["submitters"]) == {"Esteban MoraLomonte", "CYBELYSIA"}

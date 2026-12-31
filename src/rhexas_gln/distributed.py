@@ -11,23 +11,108 @@ from typing import Any
 
 import zstandard as zstd
 
-from rhexas_gln import DEFAULT_DB_PATH, EXPECTED_SHA256, GLN_COMMIT, GLN_REPO, REPORTS_DIR, SUTHERLAND_URL, __version__
+from rhexas_gln import DEFAULT_DB_PATH, EXPECTED_SHA256, GLN_COMMIT, GLN_REPO, REPO_ROOT, REPORTS_DIR, SUTHERLAND_URL, __version__
 from rhexas_gln.db import connect_db
 
 SUTHERLAND_EXPORT_URL = f"{SUTHERLAND_URL}exports/Results-solution.ndjson.zst"
 SUTHERLAND_EXPORT_SHA256_ZST = "257599ce1ff67123c6f83d8e811325f8a4a8e78fc0b979e37ea6f631adcb9594"
 SUTHERLAND_EXPORT_SHA256_RAW = "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7"
 
+# Ranks 1-6 are the complete set of headline cones fitting unmodified con-ron v4.37.1's
+# 2^30 (1,073,741,824) persistent App-handle limit; ranks 7-29 share >= 1,133,350,423 distinct
+# App nodes and require compositional cut-discharged checking (proved by @CYBELYSIA / Copull.ai).
+FLAT_CON_RON_MAX_RANK = 6
+COMPOSITIONAL_ARENA_NOTE = (
+    "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); "
+    "checked compositionally via 60-producer cut discharge (copull-ai/proofs)."
+)
+
+
+def load_receipt_consensus(receipts_dir: Path | None = None) -> dict[str, dict[str, Any]]:
+    """Aggregate all passing signed receipts by theorem and compute 2-of-2 SHA-256 consensus."""
+    rdir = receipts_dir if receipts_dir is not None else (REPO_ROOT / "receipts")
+    by_thm_sha: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    if not rdir.exists():
+        return {}
+
+    for rp in sorted(rdir.glob("*.json")):
+        try:
+            r = json.loads(rp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        sl = r.get("slice") or {}
+        ks = (r.get("kernels") or {}).get("kernels") or {}
+        if ks.get("con_ron", {}).get("status") != "passed":
+            continue
+        crc = ks.get("con_ron_compare", {}).get("status")
+        if crc is not None and crc != "passed":
+            continue
+        sha = str(sl.get("sha256") or "").lower()
+        targets = sl.get("target_names") or []
+        if not sha or not targets:
+            continue
+        thm = str(targets[0])
+        by_thm_sha.setdefault(thm, {}).setdefault(sha, []).append(
+            {
+                "receipt_file": rp.name,
+                "submitter": str(r.get("submitter") or "unknown"),
+                "host_platform": str(r.get("host_platform") or ""),
+                "rhexas_gln_version": str(r.get("rhexas_gln_version") or ""),
+                "submitted_at": str(r.get("submitted_at") or ""),
+                "slice": sl,
+                "kernels": ks,
+            }
+        )
+
+    consensus: dict[str, dict[str, Any]] = {}
+    for thm, sha_groups in by_thm_sha.items():
+        # Pick the SHA-256 with the most distinct submitters (tie-break by earliest submission)
+        best_sha = ""
+        best_entries: list[dict[str, Any]] = []
+        best_key: tuple[int, str] = (-1, "")
+        for sha, entries in sha_groups.items():
+            dedup: dict[str, dict[str, Any]] = {}
+            for e in sorted(entries, key=lambda x: x["submitted_at"]):
+                sub_key = e["submitter"].strip().lower()
+                if sub_key not in dedup:
+                    dedup[sub_key] = e
+            uniq = list(dedup.values())
+            earliest = uniq[0]["submitted_at"] if uniq else ""
+            key = (len(uniq), "" if not earliest else earliest)
+            if len(uniq) > best_key[0] or (len(uniq) == best_key[0] and (not best_key[1] or earliest < best_key[1])):
+                best_key = (len(uniq), earliest)
+                best_sha = sha
+                best_entries = uniq
+
+        if not best_entries:
+            continue
+        canonical_sl = best_entries[0]["slice"]
+        consensus[thm] = {
+            "theorem": thm,
+            "slice_name": canonical_sl.get("slice_name", thm.removeprefix("Results.")),
+            "sha256": best_sha,
+            "confirmations": len(best_entries),
+            "submitters": [e["submitter"] for e in best_entries],
+            "decl_count": canonical_sl.get("decl_count", 0),
+            "expr_count": canonical_sl.get("expr_count", 0),
+            "line_count": canonical_sl.get("line_count", 0),
+            "uncompressed_bytes": canonical_sl.get("uncompressed_bytes", 0),
+            "entries": best_entries,
+        }
+    return consensus
+
 
 def generate_work_unit_manifest(
     db_path: Path = DEFAULT_DB_PATH,
     out_path: Path = REPORTS_DIR / "distributed_work_units.json",
+    receipts_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Build a 29-unit per-theorem distributed verification manifest for Mega Rhexas volunteers.
 
     Each work unit corresponds to one headline theorem in `Results.*`, ordered from smallest
-    transitive Challenge.lean dependency cone to largest so volunteers with 16–32 GB RAM
-    can immediately claim and `con-ron`-verify the smallest cones first.
+    transitive Challenge.lean dependency cone to largest. Incorporates 2-of-2 independent
+    receipt consensus and marks ranks 7-29 as requiring compositional cut-discharged checks
+    due to con-ron v4.37.1's 2^30 persistent App-handle limit.
     """
     conn = connect_db(db_path, read_only=True)
     try:
@@ -47,11 +132,31 @@ def generate_work_unit_manifest(
     finally:
         conn.close()
 
+    consensus = load_receipt_consensus(receipts_dir)
     units: list[dict[str, Any]] = []
     for idx, r in enumerate(rows, 1):
         fn = r["full_name"]
         short = fn.removeprefix("Results.")
         sl = slices_by_target.get(fn)
+        cons = consensus.get(fn)
+        flat_eligible = idx <= FLAT_CON_RON_MAX_RANK
+
+        confirmations = int(cons["confirmations"]) if cons else 0
+        submitters = list(cons["submitters"]) if cons else []
+        sha = cons["sha256"] if cons else (sl["sha256"] if sl else None)
+
+        if confirmations >= 2:
+            status = "2-of-2 confirmed"
+        elif confirmations == 1:
+            status = "1-of-2 verified"
+        elif sl and str(sl.get("con_ron_status", "")).startswith("passed"):
+            status = str(sl["con_ron_status"])
+            confirmations = max(1, confirmations)
+        elif not flat_eligible:
+            status = "compositional_required"
+        else:
+            status = "unclaimed"
+
         units.append(
             {
                 "unit_id": f"gln-wu-{idx:02d}-{short}",
@@ -63,17 +168,26 @@ def generate_work_unit_manifest(
                 "challenge_custom_defs": r["custom_defs_count"],
                 "challenge_custom_structs": r["custom_structures_count"],
                 "mathlib_hooks": json.loads(r["mathlib_hooks_json"]),
-                "slice_status": sl["con_ron_status"] if sl else "unclaimed",
-                "slice_sha256": sl["sha256"] if sl else None,
+                "flat_con_ron_eligible": flat_eligible,
+                "arena_note": None if flat_eligible else COMPOSITIONAL_ARENA_NOTE,
+                "confirmations": confirmations,
+                "submitters": submitters,
+                "slice_status": status,
+                "slice_sha256": sha,
                 "volunteer_command": (
                     f"rhexas-gln slice-ndjson --source Results-solution.ndjson "
-                    f"--output slices/{short}.ndjson --targets {fn} --name {short} --verify"
+                    f"--output slices/{short}.ndjson --targets {fn} --name {short} --verify --skip-leanchecker"
+                    if flat_eligible
+                    else "Requires compositional cut-discharged verification (see copull-ai/proofs)"
                 ),
             }
         )
 
+    confirmed_2of2 = sum(1 for u in units if u["confirmations"] >= 2)
+    flat_verified = sum(1 for u in units if u["flat_con_ron_eligible"] and u["confirmations"] >= 1)
+
     manifest = {
-        "schema_version": "mega-rhexas-math-wu/1.0",
+        "schema_version": "mega-rhexas-math-wu/1.1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "generator": f"rhexas-gln/{__version__}",
         "target_repo": GLN_REPO,
@@ -89,11 +203,15 @@ def generate_work_unit_manifest(
             "why_split": (
                 "Andrew V. Sutherland's MIT check machine reported that con-ron (Lean v4.37.0-rc2) "
                 "declined the monolithic 99.7 GB export at 69% due to expression arena capacity. "
-                "Slicing per-theorem cones with dense ID renumbering allows con-ron and 16-32 GB "
-                "volunteer PCs to check each theorem independently."
+                "Ranks 1-6 fit cleanly in standalone flat con-ron slices (<=75.6M exprs) on 16-32 GB PCs; "
+                "ranks 7-29 share >=1.133B distinct App nodes (>2^30 handle limit) and were verified "
+                "compositionally via 60-producer cut discharge by Natsuki Yamaguchi (@CYBELYSIA / Copull.ai)."
             ),
         },
         "total_work_units": len(units),
+        "flat_con_ron_eligible_count": FLAT_CON_RON_MAX_RANK,
+        "flat_con_ron_verified_count": flat_verified,
+        "confirmed_2of2_count": confirmed_2of2,
         "work_units": units,
     }
 

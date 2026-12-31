@@ -8,36 +8,27 @@ Independent statement-fidelity auditor, Lean 4 bridge-theorem workbench, and str
 
 ---
 
-## Headline Verified Results: Independent `con-ron` + `con-ron --compare` Verdicts (`2 / 29` Headlines)
+## Headline Verified Results: Independent `con-ron` + `con-ron --compare` Consensus
 
-On Andrew V. Sutherland's MIT check server, `con-ron` and `con-ron --compare` returned **`no verdict`** on the monolithic 99.74 GB (`1,714,615,667`-line, `2,314,919`-declaration) export because it exceeded `con-ron`'s expression arena at 69% (`declined: arena: expr constructor at capacity`). Sutherland noted that *"Checking the whole export with con-ron needs it to be split into smaller exports, which has not been done."*
+On Andrew V. Sutherland's MIT check server, `con-ron` and `con-ron --compare` returned **`no verdict`** on the monolithic 99.74 GB (`1,714,615,667`-line, `2,314,919`-declaration) export because it exceeded `con-ron`'s expression arena at 69% (`declined: arena: expr constructor at capacity`).
 
-Using **`rhexas-gln`** on a **32 GB RAM consumer Windows PC**, we streamed Sutherland's SHA-256-verified 99.74 GB `Results-solution.ndjson` (`c3072ccc...`) using only **308.6 MB** of bitset + `rank1` succinct-index RAM, sliced minimal self-contained dependency cones, and verified **2 headline theorems** end-to-end across independent Lean 4 kernels:
+Using **`rhexas-gln`** on a **32 GB RAM consumer Windows PC** (Python / Numba LLVM bitset + succinct `rank1` slicer, ~308.6 MB bitset RAM), alongside an **independent Linux / C99 streaming implementation** contributed by **Natsuki Yamaguchi (`@CYBELYSIA` · Copull.ai)** in [PR #1](https://github.com/moralomonte/rhexas-gln/pull/1), we achieved **byte-for-byte SHA-256 identical independent confirmations** across all flat-`con-ron`-eligible headline cones (**Ranks 1–6**, all passing standalone & `--compare` in both `con-ron` and `con-leche` from Lean `v4.37.1`):
 
-### 1. `Results.p_curvature_theorem` (Grothendieck–Katz $p$-curvature conjecture — 5/5 kernels)
-- **Slice**: `214,116` declarations, `65,990,471` expressions, `3,720,081,366` bytes (`3.46 GiB` — 3.7% of full export)
-- **Slice SHA-256**: `f2bb701e316a12e978038f022d702f3cf25f9950ee391c6c84ed88fc8197b8da`
-- **Receipt**: [`receipts/p_curvature_theorem_moralomonte.json`](receipts/p_curvature_theorem_moralomonte.json)
+| Rank | Headline Theorem (`Results.*`) | Decls | Exprs | Uncompressed Bytes | Canonical Slice SHA-256 | Independent Confirmers |
+| ---: | --- | ---: | ---: | ---: | --- | --- |
+| 1 | `Results.genericTempered` | 196,844 | 66,502,843 | 3,720,585,242 | `0c29ee0327d54c6f…` | **2-of-2** (`Esteban MoraLomonte` + `CYBELYSIA`) |
+| 2 | `Results.arthurForm` | 197,008 | 65,941,173 | 3,690,948,180 | `690732fe833ec3c6…` | **2-of-2** (`Esteban MoraLomonte` + `CYBELYSIA`) |
+| 3 | `Results.p_curvature_theorem` *(+ `leanchecker`)* | 214,116 | 65,990,471 | 3,720,081,366 | `f2bb701e316a12e9…` | **2-of-2** (`Esteban MoraLomonte` + `CYBELYSIA`) |
+| 4 | `Results.points_are_zeros_definition` | 163,270 | 51,865,006 | 2,919,102,431 | `3fa40eaf02b6bb25…` | **2-of-2** (`Esteban MoraLomonte` + `CYBELYSIA`) |
+| 5 | `Results.shtukas_definition` | 221,906 | 75,613,898 | 4,260,165,332 | `79336b76e37e8af4…` | **2-of-2** (`Esteban MoraLomonte` + `CYBELYSIA`) |
+| 6 | `Results.periodRings` | 67,206 | 12,956,049 | 716,980,304 | `9011c4872147e782…` | **2-of-2** (`Esteban MoraLomonte` + `CYBELYSIA`) |
 
-| Check (Lean `v4.37.1`) | Verdict | Wall Time | Output |
-| --- | --- | ---: | --- |
-| `con-ron` | **PASS (`exit 0`)** | 106.5 s | `con-ron: accepted 214116 declarations (--verified)` |
-| `con-ron --compare` | **PASS (`exit 0`)** | 111.7 s | `con-ron: accepted 29033 declarations, 1 axioms justified by the solution ... theorem Results.p_curvature_theorem justified by the solution` |
-| `con-leche` | **PASS (`exit 0`)** | 53.8 s | `con-leche: accepted 214116 declarations (--verified)` |
-| `con-leche --compare` | **PASS (`exit 0`)** | 58.9 s | `con-leche: theorem Results.p_curvature_theorem justified by the solution` |
-| `leanchecker` | **PASS (`exit 0`)** | 1465.3 s | `Lean default kernel accepts the solution` |
+All signed receipts live under [`receipts/`](receipts/).
 
-### 2. `Results.arthurForm` (Arthur's Endoscopic Classification / Global Arthur Packets — 4/4 fast kernels)
-- **Slice**: `197,008` declarations, `65,941,173` expressions, `3,690,948,180` bytes (`3.44 GiB` — 3.7% of full export)
-- **Slice SHA-256**: `690732fe833ec3c686752e8aed928f3a486966d786394cb8abbb7ffe80dbc4ed`
-- **Receipt**: [`receipts/arthurForm_moralomonte.json`](receipts/arthurForm_moralomonte.json)
-
-| Check (Lean `v4.37.1`) | Verdict | Wall Time | Output |
-| --- | --- | ---: | --- |
-| `con-ron` | **PASS (`exit 0`)** | 118.8 s | `con-ron: accepted 197008 declarations (--verified)` |
-| `con-ron --compare` | **PASS (`exit 0`)** | 121.0 s | `con-ron: accepted 37662 declarations, 3 axioms justified by the solution` (`ArthurParameters.Chevalley.matrixAt_exp`, `ArthurParameters.Split.matrixAt_torus`, `Results.arthurForm`) |
-| `con-leche` | **PASS (`exit 0`)** | 73.7 s | `con-leche: accepted 197008 declarations (--verified)` |
-| `con-leche --compare` | **PASS (`exit 0`)** | 78.6 s | `con-leche: accepted 37662 declarations, 3 axioms justified by the solution` |
+### Why Ranks 7–29 Exceed Single-File `con-ron` (Full Compositional Verification)
+In [PR #1](https://github.com/moralomonte/rhexas-gln/pull/1) and [`constantterm/gln#4`](https://github.com/constantterm/gln/issues/4), `@CYBELYSIA` proved that **Ranks 1–6 are the complete set of headline cones that fit inside unmodified `con-ron` v4.37.1's flat single-file arena**:
+- Every cone in **Ranks 7–29** (`section_conjecture_theorem`, `riemann_hypothesis_standard_and_pairs`, `ramanujan_selberg`, `grandRiemann`, etc.) shares a dependency core requiring at least **`1,133,350,423` distinct `App` nodes** — exceeding `con-ron`'s hard 32-bit handle limit (`2^30 = 1,073,741,824`) by **`59,608,599` slots** regardless of available RAM.
+- Using a **60-producer compositional cut-discharged partition** (127 unmodified `con-ron` judgments, all returning exit 0), `@CYBELYSIA` checked all **2,314,919 solution declarations** and all **3,858 requested theorems** (justifying all **516** direct Challenge holes; aggregate SHA-256 `4c3c2f427efedaa8…`; see [`copull-ai/proofs`](https://github.com/copull-ai/proofs/tree/3794c58b929210669f9facacd3867e7830288494/certificates/ndjson-slicer)).
 
 ---
 
@@ -61,14 +52,14 @@ Using **`rhexas-gln`** on a **32 GB RAM consumer Windows PC**, we streamed Suthe
 3. **Calibrated Spec-Smell Findings** ([`reports/gln_audit_dossier.md`](reports/gln_audit_dossier.md)):
    - Reproduced all 3 items from Issue #118 (`IsExact.summands` L19515, `Field.IsPure` L24165, `HasLocalLAndEpsilonFactors` L8226).
    - Identified **2 additional spec points**:
-     - **`MainClauses.ArithmeticGeometry.Purity.IsIntegralSummand` (L31715)**: existentially quantifies complement `U' : Gal(AlgebraicClosure F/F) →* GL (Fin d) (PadicAlgCl ℓ)` as a bare monoid homomorphism rather than `Rep F ℓ d` / `Continuous U'` (unlike `U` and `V`; note the trace relation with continuous `V` and `U` keeps the reverse direction unaffected while the forward direction omits explicit continuity on `U'`).
+     - **`MainClauses.ArithmeticGeometry.Purity.IsIntegralSummand` (L31715)**: existentially quantifies complement `U' : Gal(AlgebraicClosure F/F) →* GL (Fin d) (PadicAlgCl ℓ)` as a bare monoid homomorphism rather than `Rep F ℓ d` / `Continuous U'` (unlike `U` and `V`). Follow-up Lean 4.36.0 + $\ell=5$ analysis by `@CYBELYSIA` ([`LanglandsRamanujanShtukaBridge.lean`](https://github.com/copull-ai/proofs/blob/3794c58b929210669f9facacd3867e7830288494/certificates/langlands-ramanujan/proof/LanglandsRamanujanShtukaBridge.lean)) confirmed that a continuous semisimple replacement of the same dimension always exists, while a specific extension witness `U'` can still be discontinuous.
      - **`MainClauses.ArithmeticGeometry.IsPure` (L22316)**: sibling purity predicate also defined with `∃ᶠ ... in cofinite`.
 
 ---
 
-## Join the Distributed `con-ron` Verification (27 Remaining Work Units)
+## Independent Replication & Distributed Verification (`rhexas-gln`)
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`reports/distributed_work_units.json`](reports/distributed_work_units.json). Any machine with **16–32 GB RAM** (plus ~120 GB temporary scratch disk if slicing from Sutherland's `.zst`, or <10 GB if verifying a pre-sliced bundle) can independently verify one of the remaining 27 `Results.*` headline theorems with **`con-ron` + `con-ron --compare`** and submit a 2 KB JSON receipt via Pull Request. Two independent matching SHA-256 receipts promote a theorem to **2-of-2 Independently Confirmed**.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`reports/distributed_work_units.json`](reports/distributed_work_units.json). Any machine with **16–32 GB RAM** can independently replicate any of the 6 flat-`con-ron` headline cones (or run `rhexas-gln grind` / inspect the 8/8 Lean 4 bridge proofs and compositional verification guide) and submit a signed JSON receipt via Pull Request.
 
 ```bash
 # 1. Install rhexas-gln (Python 3.11+)

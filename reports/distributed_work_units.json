@@ -1,6 +1,6 @@
 {
-  "schema_version": "mega-rhexas-math-wu/1.0",
-  "generated_at": "2026-12-30T15:37:57.574627+00:00",
+  "schema_version": "mega-rhexas-math-wu/1.1",
+  "generated_at": "2026-12-31T06:32:37.049094+00:00",
   "generator": "rhexas-gln/0.1.0",
   "target_repo": "constantterm/gln",
   "target_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
@@ -12,9 +12,12 @@
     "uncompressed_sha256": "c3072ccce91fe4e6e9cd4019a5508ec39d721cca6058f24f0f20f2fb586dc5c7",
     "compressed_gb": 12.2,
     "uncompressed_gb": 99.7,
-    "why_split": "Andrew V. Sutherland's MIT check machine reported that con-ron (Lean v4.37.0-rc2) declined the monolithic 99.7 GB export at 69% due to expression arena capacity. Slicing per-theorem cones with dense ID renumbering allows con-ron and 16-32 GB volunteer PCs to check each theorem independently."
+    "why_split": "Andrew V. Sutherland's MIT check machine reported that con-ron (Lean v4.37.0-rc2) declined the monolithic 99.7 GB export at 69% due to expression arena capacity. Ranks 1-6 fit cleanly in standalone flat con-ron slices (<=75.6M exprs) on 16-32 GB PCs; ranks 7-29 share >=1.133B distinct App nodes (>2^30 handle limit) and were verified compositionally via 60-producer cut discharge by Natsuki Yamaguchi (@CYBELYSIA / Copull.ai)."
   },
   "total_work_units": 29,
+  "flat_con_ron_eligible_count": 6,
+  "flat_con_ron_verified_count": 6,
+  "confirmed_2of2_count": 6,
   "work_units": [
     {
       "unit_id": "gln-wu-01-genericTempered",
@@ -29,9 +32,16 @@
       "challenge_custom_defs": 1,
       "challenge_custom_structs": 4,
       "mathlib_hooks": [],
-      "slice_status": "passed (cmp: passed)",
+      "flat_con_ron_eligible": true,
+      "arena_note": null,
+      "confirmations": 2,
+      "submitters": [
+        "Esteban MoraLomonte",
+        "CYBELYSIA"
+      ],
+      "slice_status": "2-of-2 confirmed",
       "slice_sha256": "0c29ee0327d54c6f72cdd9719bbfe079eaac69d8b01216165fb6954fc0401f49",
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/genericTempered.ndjson --targets Results.genericTempered --name genericTempered --verify"
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/genericTempered.ndjson --targets Results.genericTempered --name genericTempered --verify --skip-leanchecker"
     },
     {
       "unit_id": "gln-wu-02-arthurForm",
@@ -49,9 +59,16 @@
         "Mathlib.NumberField",
         "Mathlib.HeightOneSpectrum"
       ],
-      "slice_status": "passed (cmp: passed)",
+      "flat_con_ron_eligible": true,
+      "arena_note": null,
+      "confirmations": 2,
+      "submitters": [
+        "Esteban MoraLomonte",
+        "CYBELYSIA"
+      ],
+      "slice_status": "2-of-2 confirmed",
       "slice_sha256": "690732fe833ec3c686752e8aed928f3a486966d786394cb8abbb7ffe80dbc4ed",
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/arthurForm.ndjson --targets Results.arthurForm --name arthurForm --verify"
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/arthurForm.ndjson --targets Results.arthurForm --name arthurForm --verify --skip-leanchecker"
     },
     {
       "unit_id": "gln-wu-03-p_curvature_theorem",
@@ -66,9 +83,16 @@
       "challenge_custom_defs": 21,
       "challenge_custom_structs": 3,
       "mathlib_hooks": [],
-      "slice_status": "passed (cmp: passed)",
+      "flat_con_ron_eligible": true,
+      "arena_note": null,
+      "confirmations": 2,
+      "submitters": [
+        "Esteban MoraLomonte",
+        "CYBELYSIA"
+      ],
+      "slice_status": "2-of-2 confirmed",
       "slice_sha256": "f2bb701e316a12e978038f022d702f3cf25f9950ee391c6c84ed88fc8197b8da",
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/p_curvature_theorem.ndjson --targets Results.p_curvature_theorem --name p_curvature_theorem --verify"
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/p_curvature_theorem.ndjson --targets Results.p_curvature_theorem --name p_curvature_theorem --verify --skip-leanchecker"
     },
     {
       "unit_id": "gln-wu-04-points_are_zeros_definition",
@@ -86,9 +110,16 @@
         "Mathlib.NumberField",
         "Mathlib.HeightOneSpectrum"
       ],
-      "slice_status": "passed (cmp: passed)",
+      "flat_con_ron_eligible": true,
+      "arena_note": null,
+      "confirmations": 2,
+      "submitters": [
+        "Esteban MoraLomonte",
+        "CYBELYSIA"
+      ],
+      "slice_status": "2-of-2 confirmed",
       "slice_sha256": "3fa40eaf02b6bb25f9eb098db24f0d34022b5c61a8d66f004482b241d37f9756",
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/points_are_zeros_definition.ndjson --targets Results.points_are_zeros_definition --name points_are_zeros_definition --verify"
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/points_are_zeros_definition.ndjson --targets Results.points_are_zeros_definition --name points_are_zeros_definition --verify --skip-leanchecker"
     },
     {
       "unit_id": "gln-wu-05-shtukas_definition",
@@ -107,9 +138,16 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "passed (cmp: passed)",
+      "flat_con_ron_eligible": true,
+      "arena_note": null,
+      "confirmations": 2,
+      "submitters": [
+        "Esteban MoraLomonte",
+        "CYBELYSIA"
+      ],
+      "slice_status": "2-of-2 confirmed",
       "slice_sha256": "79336b76e37e8af40fdb9525d1056980f043982ffe96664e4dcc60c3e7645a3a",
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/shtukas_definition.ndjson --targets Results.shtukas_definition --name shtukas_definition --verify"
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/shtukas_definition.ndjson --targets Results.shtukas_definition --name shtukas_definition --verify --skip-leanchecker"
     },
     {
       "unit_id": "gln-wu-06-periodRings",
@@ -128,9 +166,16 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
-      "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/periodRings.ndjson --targets Results.periodRings --name periodRings --verify"
+      "flat_con_ron_eligible": true,
+      "arena_note": null,
+      "confirmations": 2,
+      "submitters": [
+        "CYBELYSIA",
+        "Esteban MoraLomonte"
+      ],
+      "slice_status": "2-of-2 confirmed",
+      "slice_sha256": "9011c4872147e782eb41a609c8b79bea953627f26ef56344748a8e5922df07ea",
+      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/periodRings.ndjson --targets Results.periodRings --name periodRings --verify --skip-leanchecker"
     },
     {
       "unit_id": "gln-wu-07-section_conjecture_theorem",
@@ -149,9 +194,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/section_conjecture_theorem.ndjson --targets Results.section_conjecture_theorem --name section_conjecture_theorem --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-08-riemann_hypothesis_standard_and_pairs",
@@ -170,9 +219,13 @@
         "Mathlib.NumberField",
         "Mathlib.HeightOneSpectrum"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/riemann_hypothesis_standard_and_pairs.ndjson --targets Results.riemann_hypothesis_standard_and_pairs --name riemann_hypothesis_standard_and_pairs --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-09-ramanujan_selberg",
@@ -192,9 +245,13 @@
         "Mathlib.NumberField",
         "Mathlib.HeightOneSpectrum"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/ramanujan_selberg.ndjson --targets Results.ramanujan_selberg --name ramanujan_selberg --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-10-ramanujan",
@@ -214,9 +271,13 @@
         "Mathlib.NumberField",
         "Mathlib.HeightOneSpectrum"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/ramanujan.ndjson --targets Results.ramanujan --name ramanujan --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-11-arithmetic_representations_de_rham",
@@ -235,9 +296,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/arithmetic_representations_de_rham.ndjson --targets Results.arithmetic_representations_de_rham --name arithmetic_representations_de_rham --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-12-eigenvalue_one_quarter_implies_artin",
@@ -257,9 +322,13 @@
         "Mathlib.NumberField",
         "Mathlib.HeightOneSpectrum"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/eigenvalue_one_quarter_implies_artin.ndjson --targets Results.eigenvalue_one_quarter_implies_artin --name eigenvalue_one_quarter_implies_artin --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-13-artin_type_implies_artin",
@@ -278,9 +347,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/artin_type_implies_artin.ndjson --targets Results.artin_type_implies_artin --name artin_type_implies_artin --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-14-weight_monodromy_theorem",
@@ -299,9 +372,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/weight_monodromy_theorem.ndjson --targets Results.weight_monodromy_theorem --name weight_monodromy_theorem --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-15-purity_and_riemann_hypothesis",
@@ -320,9 +397,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/purity_and_riemann_hypothesis.ndjson --targets Results.purity_and_riemann_hypothesis --name purity_and_riemann_hypothesis --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-16-base_change_induction_strong_artin",
@@ -341,9 +422,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/base_change_induction_strong_artin.ndjson --targets Results.base_change_induction_strong_artin --name base_change_induction_strong_artin --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-17-cusp_forms_are_covers",
@@ -362,9 +447,13 @@
         "Mathlib.NumberField",
         "Mathlib.HeightOneSpectrum"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/cusp_forms_are_covers.ndjson --targets Results.cusp_forms_are_covers --name cusp_forms_are_covers --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-18-weights_zero_one_iff_abelian_varieties",
@@ -383,9 +472,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/weights_zero_one_iff_abelian_varieties.ndjson --targets Results.weights_zero_one_iff_abelian_varieties --name weights_zero_one_iff_abelian_varieties --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-19-galois_to_automorphic",
@@ -404,9 +497,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/galois_to_automorphic.ndjson --targets Results.galois_to_automorphic --name galois_to_automorphic --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-20-riemann_hypothesis_automorphic_and_sato_tate",
@@ -424,9 +521,13 @@
         "Mathlib.NumberField",
         "Mathlib.HeightOneSpectrum"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/riemann_hypothesis_automorphic_and_sato_tate.ndjson --targets Results.riemann_hypothesis_automorphic_and_sato_tate --name riemann_hypothesis_automorphic_and_sato_tate --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-21-automorphic_to_galois",
@@ -445,9 +546,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/automorphic_to_galois.ndjson --targets Results.automorphic_to_galois --name automorphic_to_galois --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-22-eigenvalueOneQuarter",
@@ -468,9 +573,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/eigenvalueOneQuarter.ndjson --targets Results.eigenvalueOneQuarter --name eigenvalueOneQuarter --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-23-grandRiemann",
@@ -489,9 +598,13 @@
         "Mathlib.NumberField",
         "Mathlib.HeightOneSpectrum"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/grandRiemann.ndjson --targets Results.grandRiemann --name grandRiemann --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-24-cusp_forms_equiv_irreducible_representations",
@@ -512,9 +625,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/cusp_forms_equiv_irreducible_representations.ndjson --targets Results.cusp_forms_equiv_irreducible_representations --name cusp_forms_equiv_irreducible_representations --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-25-hasse_weil_smooth_proper",
@@ -534,9 +651,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/hasse_weil_smooth_proper.ndjson --targets Results.hasse_weil_smooth_proper --name hasse_weil_smooth_proper --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-26-words",
@@ -555,9 +676,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/words.ndjson --targets Results.words --name words --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-27-automorphyOfMotives",
@@ -577,9 +702,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/automorphyOfMotives.ndjson --targets Results.automorphyOfMotives --name automorphyOfMotives --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-28-functoriality_all_representations",
@@ -598,9 +727,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/functoriality_all_representations.ndjson --targets Results.functoriality_all_representations --name functoriality_all_representations --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     },
     {
       "unit_id": "gln-wu-29-riemannForMotives",
@@ -620,9 +753,13 @@
         "Mathlib.HeightOneSpectrum",
         "Mathlib.Padic"
       ],
-      "slice_status": "unclaimed",
+      "flat_con_ron_eligible": false,
+      "arena_note": "Exceeds con-ron v4.37.1 single-file 2^30 App-handle limit (>=1,133,350,423 distinct App nodes); checked compositionally via 60-producer cut discharge (copull-ai/proofs).",
+      "confirmations": 0,
+      "submitters": [],
+      "slice_status": "compositional_required",
       "slice_sha256": null,
-      "volunteer_command": "rhexas-gln slice-ndjson --source Results-solution.ndjson --output slices/riemannForMotives.ndjson --targets Results.riemannForMotives --name riemannForMotives --verify"
+      "volunteer_command": "Requires compositional cut-discharged verification (see copull-ai/proofs)"
     }
   ]
 }

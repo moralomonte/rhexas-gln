@@ -27,7 +27,11 @@ from typing import Any
 
 from rhexas_gln import DATA_DIR, DEFAULT_DB_PATH, LEAN_CHALLENGE_DIR, REPO_ROOT, REPORTS_DIR
 from rhexas_gln.db import connect_db
-from rhexas_gln.distributed import build_verification_receipt, generate_work_unit_manifest
+from rhexas_gln.distributed import (
+    build_verification_receipt,
+    generate_work_unit_manifest,
+    load_receipt_consensus,
+)
 from rhexas_gln.fast_slicer import fast_slice_ndjson_export
 from rhexas_gln.lean_runner import _elan_env, _resolve_tool
 from rhexas_gln.ndjson_slicer import verify_slice_with_kernels
@@ -280,8 +284,12 @@ def sync_site_data_json(
     receipts_dir: Path = RECEIPTS_DIR,
     platform_dir: Path = DEFAULT_PLATFORM_DIR,
 ) -> dict[str, Any]:
-    """Rebuild `distributed_work_units.json`, audit dossier, and `megarhexas.com/gln/data.json` from all passing receipts."""
-    manifest = generate_work_unit_manifest(db_path=db_path, out_path=REPORTS_DIR / "distributed_work_units.json")
+    """Rebuild `distributed_work_units.json`, audit dossier, and `megarhexas.com/gln/data.json` with 2-of-2 consensus."""
+    manifest = generate_work_unit_manifest(
+        db_path=db_path,
+        out_path=REPORTS_DIR / "distributed_work_units.json",
+        receipts_dir=receipts_dir,
+    )
     generate_audit_report(db_path=db_path, out_dir=REPORTS_DIR)
 
     data_path = platform_dir / "public" / "gln" / "data.json"
@@ -292,57 +300,83 @@ def sync_site_data_json(
     data["generated_at"] = datetime.now(timezone.utc).isoformat()
     data["work_units"] = manifest["work_units"]
 
-    receipts_list: list[dict[str, Any]] = []
-    seen_theorems: set[str] = set()
-    raw_receipts: list[dict[str, Any]] = []
-    for rp in sorted(receipts_dir.glob("*.json")):
-        try:
-            r = json.loads(rp.read_text(encoding="utf-8"))
-            ks = r.get("kernels", {}).get("kernels", {})
-            if ks.get("con_ron", {}).get("status") != "passed":
-                continue
-            raw_receipts.append(r)
-        except Exception:
-            continue
+    consensus = load_receipt_consensus(receipts_dir)
+    rank_order = {u["target_theorem"]: u["priority_rank"] for u in manifest["work_units"]}
 
-    raw_receipts.sort(key=lambda r: str(r.get("submitted_at", "")))
-    for r in raw_receipts:
-        sl = r["slice"]
-        thm = sl["target_names"][0]
-        if thm in seen_theorems:
-            continue
-        seen_theorems.add(thm)
-        ks_out = {}
-        for k, v in r["kernels"]["kernels"].items():
-            out_txt = v.get("output") or ""
-            first_line = out_txt.splitlines()[0] if out_txt else v.get("status", "")
-            ks_out[k] = {
-                "status": v.get("status", "unknown"),
-                "elapsed_s": v.get("elapsed_s", 0.0),
-                "first_line": first_line,
-            }
+    receipts_list: list[dict[str, Any]] = []
+    for thm in sorted(consensus.keys(), key=lambda t: rank_order.get(t, 999)):
+        c = consensus[thm]
+        confirmers = []
+        primary_kernels: dict[str, Any] = {}
+        for entry in c["entries"]:
+            ks_out = {}
+            for k, v in entry["kernels"].items():
+                out_txt = v.get("output") or ""
+                first_line = out_txt.splitlines()[0] if out_txt else v.get("status", "")
+                ks_out[k] = {
+                    "status": v.get("status", "unknown"),
+                    "elapsed_s": v.get("elapsed_s", 0.0),
+                    "first_line": first_line,
+                }
+            if not primary_kernels:
+                primary_kernels = ks_out
+            confirmers.append(
+                {
+                    "submitter": entry["submitter"],
+                    "host_platform": entry["host_platform"],
+                    "tool_version": entry["rhexas_gln_version"],
+                    "submitted_at": entry["submitted_at"],
+                    "receipt_file": entry["receipt_file"],
+                    "kernels": ks_out,
+                }
+            )
         receipts_list.append(
             {
+                "priority_rank": rank_order.get(thm, 999),
                 "theorem": thm,
-                "slice_name": sl["slice_name"],
-                "submitter": r.get("submitter", "Esteban MoraLomonte"),
-                "submitted_at": r.get("submitted_at", ""),
-                "decl_count": sl["decl_count"],
-                "expr_count": sl["expr_count"],
-                "line_count": sl["line_count"],
-                "uncompressed_bytes": sl["uncompressed_bytes"],
-                "slice_sha256": sl["sha256"],
+                "slice_name": c["slice_name"],
+                "submitter": " + ".join(c["submitters"]),
+                "submitters": c["submitters"],
+                "confirmations": c["confirmations"],
+                "submitted_at": confirmers[0]["submitted_at"] if confirmers else "",
+                "decl_count": c["decl_count"],
+                "expr_count": c["expr_count"],
+                "line_count": c["line_count"],
+                "uncompressed_bytes": c["uncompressed_bytes"],
+                "slice_sha256": c["sha256"],
                 "bitset_ram_mb": 308.6,
-                "kernels": ks_out,
+                "kernels": primary_kernels,
+                "confirmers": confirmers,
             }
         )
 
     data["verified_receipts"] = receipts_list
+    data["consensus_summary"] = {
+        "flat_con_ron_eligible": manifest["flat_con_ron_eligible_count"],
+        "flat_con_ron_verified": manifest["flat_con_ron_verified_count"],
+        "confirmed_2of2": manifest["confirmed_2of2_count"],
+        "compositional_required_count": len(manifest["work_units"]) - manifest["flat_con_ron_eligible_count"],
+    }
+    data["compositional_record"] = {
+        "author": "Natsuki Yamaguchi (@CYBELYSIA · Copull.ai)",
+        "pr_url": "https://github.com/moralomonte/rhexas-gln/pull/1",
+        "issue_comment_url": "https://github.com/constantterm/gln/issues/4",
+        "repo_url": "https://github.com/copull-ai/proofs/tree/3794c58b929210669f9facacd3867e7830288494/certificates/ndjson-slicer",
+        "continuity_proof_url": "https://github.com/copull-ai/proofs/blob/3794c58b929210669f9facacd3867e7830288494/certificates/langlands-ramanujan/proof/LanglandsRamanujanShtukaBridge.lean",
+        "aggregate_sha256": "4c3c2f427efedaa8cbb2cad32fe196f3d4bbb8e3bbb97abd5dfa477c4e82c4fe",
+        "total_solution_decls": 2314919,
+        "total_requested_theorems": 3858,
+        "challenge_holes_justified": 516,
+        "producers": 60,
+        "judgments": 127,
+        "app_handle_limit": 1073741824,
+        "ranks_7_to_29_min_apps": 1133350423,
+    }
     data_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    verified_cnt = sum(1 for u in manifest["work_units"] if str(u.get("slice_status", "")).startswith("passed"))
     return {
         "synced_site_data": True,
-        "verified_count": verified_cnt,
+        "verified_count": manifest["flat_con_ron_verified_count"],
+        "confirmed_2of2": manifest["confirmed_2of2_count"],
         "total_work_units": len(manifest["work_units"]),
         "receipt_count": len(receipts_list),
     }
