@@ -1,0 +1,63 @@
+{
+  "schema_version": "mega-rhexas-math-receipt/1.0",
+  "submitted_at": "2026-12-30T19:56:35.210235+00:00",
+  "submitter": "CYBELYSIA",
+  "host_platform": "Linux 6.8.0-147-generic (x86_64)",
+  "rhexas_gln_version": "0.1.0+independent.c99",
+  "target_repo": "constantterm/gln",
+  "target_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "challenge_sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+  "slice": {
+    "slice_name": "p_curvature_theorem",
+    "target_names": [
+      "Results.p_curvature_theorem"
+    ],
+    "resolved_target_ids": {
+      "Results.p_curvature_theorem": 19993319
+    },
+    "missing_targets": [],
+    "source_file": "Results-solution.seek.zst",
+    "output_file": "solution_p_curvature_theorem/export.ndjson",
+    "decl_count": 214116,
+    "expr_count": 65990471,
+    "name_count": 1603840,
+    "level_count": 10468,
+    "line_count": 67818896,
+    "uncompressed_bytes": 3720081366,
+    "sha256": "f2bb701e316a12e978038f022d702f3cf25f9950ee391c6c84ed88fc8197b8da",
+    "passes": 3,
+    "elapsed_s": 252.55,
+    "fits_con_ron": true
+  },
+  "kernels": {
+    "toolchain_bin": "~/.elan/toolchains/leanprover--lean4---v4.37.1/bin",
+    "slice": "solution_p_curvature_theorem/export.ndjson",
+    "challenge_slice": "challenge_p_curvature_theorem.ndjson",
+    "kernels": {
+      "con_ron": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 355.66,
+        "output": "con-ron: accepted 214116 declarations (--verified)\n\ncon-ron: reading solution_p_curvature_theorem/export.ndjson\ncon-ron: parse done: 214116 fold records — the file's 214116, 0 built-in prelude records synthesised; store 66065986 expression, 10469 level, 1603855 name nodes t=82.609s (parse 82.609s)\ncon-ron: checking: 214116 declarations on 2 workers t=82.610s\ncon-ron: check 140971 (65%) t=202.623s\ncon-ron: check 204309 (95%) t=322.635s\ncon-ron: check done: 214116 declarations t=355.543s (check 272.934s)\ncon-ron: done: parse 82.609s, check 272.934s, 2 workers t=355.543s"
+      },
+      "con_ron_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 316.31,
+        "output": "con-ron: accepted 29033 declarations, 1 axioms justified by the solution solution_p_curvature_theorem/export.ndjson (214116 declarations accepted) (--verified)\ncon-ron: theorem Results.p_curvature_theorem justified by the solution\n\ncon-ron: reading challenge_p_curvature_theorem.ndjson\ncon-ron: reading solution_p_curvature_theorem/export.ndjson\ncon-ron: parse done: 214116 fold records — the file's 214116, 0 built-in prelude records synthesised; store 66066035 expression, 10469 level, 1604301 name nodes t=75.655s (parse 75.655s)\ncon-ron: checking: 214116 declarations on 2 workers t=75.655s\ncon-ron: check 158026 (73%) t=195.656s\ncon-ron: check done: 214116 declarations t=301.533s (check 225.878s)\ncon-ron: done: parse 75.655s, check 225.878s, 2 workers t=301.533s\ncon-ron: parse done: 29033 fold records — the file's 29033, 0 built-in prelude records synthesised; store 66066035 expression, 10469 level, 1604301 name nodes t=302.298s (parse 302.298s)\ncon-ron: checking: 29033 declarations on 2 workers t=302.298s\ncon-ron: check done: 29033 declarations t=316.106s (check 13.808s)\ncon-ron: done: parse 302.298s, check 13.808s, 2 workers t=316.106s"
+      },
+      "con_leche_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 411.63,
+        "output": "con-leche: accepted 29033 declarations, 1 axioms justified by the solution solution_p_curvature_theorem/export.ndjson (214116 declarations accepted) (--verified)\ncon-leche: theorem Results.p_curvature_theorem justified by the solution\n\ncon-leche: reading challenge_p_curvature_theorem.ndjson\ncon-leche: reading solution_p_curvature_theorem/export.ndjson\ncon-leche: checking: 214116 declarations on 2 workers t=44.4s\ncon-leche: check 121000 (56%) t=164.4s busy=1/2\ncon-leche: check 182210 (85%) t=284.4s busy=1/2\ncon-leche: check done: 214116 declarations t=387.6s (check 343.1s)\ncon-leche: done: parse 44.4s, check 343.1s, 2 workers t=387.6s\ncon-leche: stats: phases: parse 44.4s (index 0.5s), check 343.1s\ncon-leche: stats: check pool: 343.155s wall, 2 workers, 214116 records, busy 685.626s (99.9%); tail 0.040s after the last start, 2 busy then, 0.005s worker-time in it (7.0%)\ncon-leche: stats: peak RSS 2.99 GiB\ncon-leche: checking: 29033 declarations on 2 workers t=389.1s\ncon-leche: check done: 29033 declarations t=410.3s (check 21.2s)\ncon-leche: done: parse 389.1s, check 21.2s, 2 workers t=410.3s\ncon-leche: stats: phases: parse 389.1s (index 0.2s), check 21.2s\ncon-leche: stats: check pool: 21.225s wall, 2 workers, 29033 records, busy 42.124s (99.2%); tail 0.254s after the last start, 2 busy then, 0.249s worker-time in it (49.0%)\ncon-leche: stats: peak RSS 2.99 GiB"
+      },
+      "con_leche": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 427.31,
+        "output": "con-leche: accepted 214116 declarations (--verified)\n\ncon-leche: reading solution_p_curvature_theorem/export.ndjson\ncon-leche: parse done: 214116 fold records — the file's 214116, 0 built-in prelude records synthesised t=63.0s (parse 63.0s)\ncon-leche: checking: 214116 declarations on 2 workers t=63.0s\ncon-leche: check 110148 (51%) t=183.0s busy=1/2\ncon-leche: check 171604 (80%) t=303.0s busy=1/2\ncon-leche: check 213253 (99%) t=423.0s busy=1/2\ncon-leche: check done: 214116 declarations t=427.0s (check 364.0s)\ncon-leche: done: parse 63.0s, check 364.0s, 2 workers t=427.0s\ncon-leche: stats: phases: parse 63.0s (index 0.5s), check 364.0s\ncon-leche: stats: check pool: 364.022s wall, 2 workers, 214116 records, busy 727.258s (99.8%); tail 0.028s after the last start, 2 busy then, 0.001s worker-time in it (2.6%)\ncon-leche: stats: peak RSS 2.86 GiB"
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "mega-rhexas-math-receipt/1.0",
+  "submitted_at": "2026-12-30T18:49:01.293892+00:00",
+  "submitter": "CYBELYSIA",
+  "host_platform": "Linux 6.8.0-147-generic (x86_64)",
+  "rhexas_gln_version": "0.1.0+independent.c99",
+  "target_repo": "constantterm/gln",
+  "target_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "challenge_sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+  "slice": {
+    "slice_name": "genericTempered",
+    "target_names": [
+      "Results.genericTempered"
+    ],
+    "resolved_target_ids": {
+      "Results.genericTempered": 20514147
+    },
+    "missing_targets": [],
+    "source_file": "Results-solution.seek.zst",
+    "output_file": "solution_genericTempered/export.ndjson",
+    "decl_count": 196844,
+    "expr_count": 66502843,
+    "name_count": 1459795,
+    "level_count": 10235,
+    "line_count": 68169718,
+    "uncompressed_bytes": 3720585242,
+    "sha256": "0c29ee0327d54c6f72cdd9719bbfe079eaac69d8b01216165fb6954fc0401f49",
+    "passes": 3,
+    "elapsed_s": 403.76,
+    "fits_con_ron": true
+  },
+  "kernels": {
+    "toolchain_bin": "~/.elan/toolchains/leanprover--lean4---v4.37.1/bin",
+    "slice": "solution_genericTempered/export.ndjson",
+    "challenge_slice": "challenge_genericTempered.ndjson",
+    "kernels": {
+      "con_ron": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 238.83,
+        "output": "con-ron: accepted 196844 declarations (--verified)\n\ncon-ron: reading solution_genericTempered/export.ndjson\ncon-ron: parse done: 196844 fold records — the file's 196844, 0 built-in prelude records synthesised; store 66597618 expression, 10236 level, 1459811 name nodes t=56.889s (parse 56.889s)\ncon-ron: checking: 196844 declarations on 4 workers t=56.889s\ncon-ron: check 169835 (86%) t=176.924s\ncon-ron: check done: 196844 declarations t=238.796s (check 181.907s)\ncon-ron: done: parse 56.889s, check 181.907s, 4 workers t=238.796s"
+      },
+      "con_ron_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 247.66,
+        "output": "con-ron: accepted 41958 declarations, 3 axioms justified by the solution solution_genericTempered/export.ndjson (196844 declarations accepted) (--verified)\ncon-ron: theorem ArthurParameters.Chevalley.matrixAt_exp justified by the solution\ncon-ron: theorem ArthurParameters.Split.matrixAt_torus justified by the solution\ncon-ron: theorem Results.genericTempered justified by the solution\n\ncon-ron: reading challenge_genericTempered.ndjson\ncon-ron: reading solution_genericTempered/export.ndjson\ncon-ron: parse done: 196844 fold records — the file's 196844, 0 built-in prelude records synthesised; store 66597841 expression, 10236 level, 1460223 name nodes t=57.540s (parse 57.540s)\ncon-ron: checking: 196844 declarations on 4 workers t=57.540s\ncon-ron: check 170159 (86%) t=177.583s\ncon-ron: check done: 196844 declarations t=237.025s (check 179.485s)\ncon-ron: done: parse 57.540s, check 179.485s, 4 workers t=237.025s\ncon-ron: parse done: 41958 fold records — the file's 41958, 0 built-in prelude records synthesised; store 66597841 expression, 10236 level, 1460223 name nodes t=237.974s (parse 237.974s)\ncon-ron: checking: 41958 declarations on 4 workers t=237.974s\ncon-ron: check done: 41958 declarations t=247.632s (check 9.658s)\ncon-ron: done: parse 237.974s, check 9.658s, 4 workers t=247.632s"
+      },
+      "con_leche_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 337.78,
+        "output": "con-leche: accepted 41958 declarations, 3 axioms justified by the solution solution_genericTempered/export.ndjson (196844 declarations accepted) (--verified)\ncon-leche: theorem ArthurParameters.Chevalley.matrixAt_exp justified by the solution\ncon-leche: theorem ArthurParameters.Split.matrixAt_torus justified by the solution\ncon-leche: theorem Results.genericTempered justified by the solution\n\ncon-leche: reading challenge_genericTempered.ndjson\ncon-leche: reading solution_genericTempered/export.ndjson\ncon-leche: checking: 196844 declarations on 4 workers t=36.0s\ncon-leche: check 153775 (78%) t=156.0s busy=3/4\ncon-leche: check 187843 (95%) t=276.1s busy=3/4\ncon-leche: check done: 196844 declarations t=321.5s (check 285.4s)\ncon-leche: done: parse 36.0s, check 285.4s, 4 workers t=321.5s\ncon-leche: stats: phases: parse 36.0s (index 0.5s), check 285.4s\ncon-leche: stats: check pool: 285.486s wall, 4 workers, 196844 records, busy 1140.288s (99.8%); tail 0.286s after the last start, 4 busy then, 0.422s worker-time in it (36.9%)\ncon-leche: stats: peak RSS 3.12 GiB\ncon-leche: checking: 41958 declarations on 4 workers t=323.5s\ncon-leche: check done: 41958 declarations t=336.3s (check 12.8s)\ncon-leche: done: parse 323.5s, check 12.8s, 4 workers t=336.3s\ncon-leche: stats: phases: parse 323.5s (index 0.2s), check 12.8s\ncon-leche: stats: check pool: 12.859s wall, 4 workers, 41958 records, busy 50.804s (98.7%); tail 0.231s after the last start, 4 busy then, 0.456s worker-time in it (49.1%)\ncon-leche: stats: peak RSS 3.12 GiB"
+      },
+      "con_leche": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 347.76,
+        "output": "con-leche: accepted 196844 declarations (--verified)\n\ncon-leche: reading solution_genericTempered/export.ndjson\ncon-leche: parse done: 196844 fold records — the file's 196844, 0 built-in prelude records synthesised t=31.6s (parse 31.6s)\ncon-leche: checking: 196844 declarations on 4 workers t=31.6s\ncon-leche: check 151891 (77%) t=151.6s busy=3/4\ncon-leche: check 185175 (94%) t=271.6s busy=3/4\ncon-leche: check done: 196844 declarations t=347.6s (check 316.0s)\ncon-leche: done: parse 31.6s, check 316.0s, 4 workers t=347.6s\ncon-leche: stats: phases: parse 31.6s (index 0.5s), check 316.0s\ncon-leche: stats: check pool: 316.056s wall, 4 workers, 196844 records, busy 1262.944s (99.8%); tail 0.142s after the last start, 4 busy then, 0.186s worker-time in it (32.6%)\ncon-leche: stats: slowest checks: 10.693s theorem ArthurParameters.Tower.Match.Net.gives (#188482)\ncon-leche: stats: peak RSS 2.95 GiB"
+      }
+    }
+  }
+}

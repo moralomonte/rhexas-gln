@@ -1,0 +1,63 @@
+{
+  "schema_version": "mega-rhexas-math-receipt/1.0",
+  "submitted_at": "2026-12-30T20:55:42.053955+00:00",
+  "submitter": "CYBELYSIA",
+  "host_platform": "Linux 6.8.0-147-generic (x86_64)",
+  "rhexas_gln_version": "0.1.0+independent.c99",
+  "target_repo": "constantterm/gln",
+  "target_commit": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+  "challenge_sha256": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+  "slice": {
+    "slice_name": "periodRings",
+    "target_names": [
+      "Results.periodRings"
+    ],
+    "resolved_target_ids": {
+      "Results.periodRings": 20243557
+    },
+    "missing_targets": [],
+    "source_file": "Results-solution.seek.zst",
+    "output_file": "solution_periodRings/export.ndjson",
+    "decl_count": 67206,
+    "expr_count": 12956049,
+    "name_count": 438628,
+    "level_count": 4214,
+    "line_count": 13466098,
+    "uncompressed_bytes": 716980304,
+    "sha256": "9011c4872147e782eb41a609c8b79bea953627f26ef56344748a8e5922df07ea",
+    "passes": 3,
+    "elapsed_s": 161.38,
+    "fits_con_ron": true
+  },
+  "kernels": {
+    "toolchain_bin": "~/.elan/toolchains/leanprover--lean4---v4.37.1/bin",
+    "slice": "solution_periodRings/export.ndjson",
+    "challenge_slice": "challenge_periodRings.ndjson",
+    "kernels": {
+      "con_ron": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 72.12,
+        "output": "con-ron: accepted 67206 declarations (--verified)\n\ncon-ron: reading solution_periodRings/export.ndjson\ncon-ron: parse done: 67206 fold records — the file's 67206, 0 built-in prelude records synthesised; store 12994106 expression, 4215 level, 438644 name nodes t=11.044s (parse 11.044s)\ncon-ron: checking: 67206 declarations on 2 workers t=11.044s\ncon-ron: check done: 67206 declarations t=72.100s (check 61.056s)\ncon-ron: done: parse 11.044s, check 61.056s, 2 workers t=72.100s"
+      },
+      "con_ron_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 94.65,
+        "output": "con-ron: accepted 42416 declarations, 52 axioms justified by the solution solution_periodRings/export.ndjson (67206 declarations accepted) (--verified)\ncon-ron: theorem PadicHodge.instFactNotIsUnitPadicComplexIntegers₃Cast justified by the solution\ncon-ron: theorem PadicHodge.instIsAdicCompletePadicComplexIntegers₃SpanSingletonSetCast justified by the solution\ncon-ron: theorem PadicHodge.isometry_gal justified by the solution\ncon-ron: theorem PadicHodge.mem_padicComplexInt_iff_norm_le_one₃ justified by the solution\ncon-ron: theorem PadicHodge.norm_σC justified by the solution\ncon-ron: theorem PadicHodge.factorPow_comp_completionLevel justified by the solution\ncon-ron: theorem PadicHodge.instAwayAinfCastAinfP justified by the solution\ncon-ron: theorem PadicHodge.wittVector_map_padicInt justified by the solution\ncon-ron: theorem PadicHodge.ker_σ justified by the solution\ncon-ron: theorem PadicHodge.p_ne_zero justified by the solution\ncon-ron: theorem PadicHodge.instAwayAinfWithCoefficientsCastRP justified by the solution\ncon-ron: theorem PadicHodge.kerP_le justified by the solution\ncon-ron: theorem PadicHodge.iP_mem_M0_of_mem_Acris0 justified by the solution\ncon-ron: theorem PadicHodge.instIsDomainFl justified by the solution\ncon-ron: theorem PadicHodge.instAwayAmaxWithCoefficientsCastBmaxPlusWithCoefficients justified by the solution\ncon-ron: theorem PadicHodge.Mor.P_mem justified by the solution\ncon-ron: theorem PadicHodge.J0_map justified by the solution\ncon-ron: theorem PadicHodge.φA_sub justified by the solution\ncon-ron: theorem PadicHodge.θ_σA justified by the solution\ncon-ron: theorem PadicHodge.Mor.P_alg justified by the solution\ncon-ron: theorem PadicHodge.Mor.morphism_map_ainf justified by the solution\ncon-ron: theorem PadicHodge.G.ex_t justified by the solution\ncon-ron: theorem PadicHodge.max justified by the solution\ncon-ron: theorem PadicHodge.drs justified by the solution\ncon-ron: theorem PadicHodge.W.tBdRPlus_associated_xi justified by the solution\ncon-"
+      },
+      "con_leche_compare": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 147.00,
+        "output": "con-leche: accepted 42416 declarations, 52 axioms justified by the solution solution_periodRings/export.ndjson (67206 declarations accepted) (--verified)\ncon-leche: theorem PadicHodge.instFactNotIsUnitPadicComplexIntegers₃Cast justified by the solution\ncon-leche: theorem PadicHodge.instIsAdicCompletePadicComplexIntegers₃SpanSingletonSetCast justified by the solution\ncon-leche: theorem PadicHodge.isometry_gal justified by the solution\ncon-leche: theorem PadicHodge.mem_padicComplexInt_iff_norm_le_one₃ justified by the solution\ncon-leche: theorem PadicHodge.norm_σC justified by the solution\ncon-leche: theorem PadicHodge.factorPow_comp_completionLevel justified by the solution\ncon-leche: theorem PadicHodge.instAwayAinfCastAinfP justified by the solution\ncon-leche: theorem PadicHodge.wittVector_map_padicInt justified by the solution\ncon-leche: theorem PadicHodge.ker_σ justified by the solution\ncon-leche: theorem PadicHodge.p_ne_zero justified by the solution\ncon-leche: theorem PadicHodge.instAwayAinfWithCoefficientsCastRP justified by the solution\ncon-leche: theorem PadicHodge.kerP_le justified by the solution\ncon-leche: theorem PadicHodge.iP_mem_M0_of_mem_Acris0 justified by the solution\ncon-leche: theorem PadicHodge.instIsDomainFl justified by the solution\ncon-leche: theorem PadicHodge.instAwayAmaxWithCoefficientsCastBmaxPlusWithCoefficients justified by the solution\ncon-leche: theorem PadicHodge.Mor.P_mem justified by the solution\ncon-leche: theorem PadicHodge.J0_map justified by the solution\ncon-leche: theorem PadicHodge.φA_sub justified by the solution\ncon-leche: theorem PadicHodge.θ_σA justified by the solution\ncon-leche: theorem PadicHodge.Mor.P_alg justified by the solution\ncon-leche: theorem PadicHodge.Mor.morphism_map_ainf justified by the solution\ncon-leche: theorem PadicHodge.G.ex_t justified by the solution\ncon-leche: theorem PadicHodge.max justified by the solution\ncon-leche: theorem PadicHodge.drs justified by the solution\ncon-leche: theorem PadicHodge.W.t"
+      },
+      "con_leche": {
+        "status": "passed",
+        "exit_code": 0,
+        "elapsed_s": 110.94,
+        "output": "con-leche: accepted 67206 declarations (--verified)\n\ncon-leche: reading solution_periodRings/export.ndjson\ncon-leche: parse done: 67206 fold records — the file's 67206, 0 built-in prelude records synthesised t=8.5s (parse 8.5s)\ncon-leche: checking: 67206 declarations on 2 workers t=8.5s\ncon-leche: check done: 67206 declarations t=110.8s (check 102.2s)\ncon-leche: done: parse 8.5s, check 102.2s, 2 workers t=110.8s\ncon-leche: stats: phases: parse 8.5s (index 0.1s), check 102.2s\ncon-leche: stats: check pool: 102.292s wall, 2 workers, 67206 records, busy 204.141s (99.7%); tail 0.262s after the last start, 2 busy then, 0.251s worker-time in it (47.9%)\ncon-leche: stats: peak RSS 0.68 GiB"
+      }
+    }
+  }
+}
